@@ -7,7 +7,7 @@ import * as THREE from 'three';
 // right-angled runs and packets of light travel along them. The board leans
 // toward the pointer, and the whole scene pauses when it scrolls out of view.
 
-const ACC = new THREE.Color('#4de1ff');
+const ACC = new THREE.Color('#ff7a3d');
 type Path = THREE.Vector3[];
 
 function rand(seed: number) {
@@ -125,10 +125,10 @@ function Board({ small }: { small: boolean }) {
     <group ref={group} position={[0, -0.3, 0]}>
       <mesh rotation-x={-Math.PI / 2} position-y={-0.02}>
         <circleGeometry args={[6, 64]} />
-        <meshStandardMaterial color="#061017" roughness={0.9} transparent opacity={0.85} />
+        <meshStandardMaterial color="#17140f" roughness={0.9} transparent opacity={0.85} />
       </mesh>
       {traces.map((t, i) => (
-        <Line key={i} points={t} color="#1a5b6c" lineWidth={1.4} transparent opacity={0.85} />
+        <Line key={i} points={t} color="#6b3b22" lineWidth={1.4} transparent opacity={0.85} />
       ))}
       <Packets traces={traces} />
       <Float speed={1.4} rotationIntensity={0.08} floatIntensity={0.35} floatingRange={[0.02, 0.18]}>
@@ -179,7 +179,7 @@ export default function ChipScene() {
         <directionalLight position={[3, 6, 2]} intensity={1.6} />
         <pointLight position={[0, 1.5, 0]} intensity={6} distance={5} color={ACC} />
         <Board small={small} />
-        <fog attach="fog" args={['#05070b', 6, 12]} />
+        <fog attach="fog" args={['#111214', 6, 12]} />
       </Canvas>
     </div>
   );

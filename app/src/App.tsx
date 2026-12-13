@@ -7,20 +7,23 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Archive from './components/Archive';
 import Contact from './components/Contact';
+import Education from './components/Education';
+import Playground from './components/Playground';
 
 export default function App() {
   useSmoothScroll();
   useInitialHash();
   return (
     <>
-      <div className="board" aria-hidden="true" />
       <Nav />
       <main>
         <Hero />
-        <Work />
         <Experience />
-        <About />
+        <Work />
         <Skills />
+        <Education />
+        <About />
+        <Playground />
         <Archive />
         <Contact />
       </main>

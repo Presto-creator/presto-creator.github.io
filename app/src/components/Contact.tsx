@@ -56,23 +56,19 @@ export default function Contact() {
   return (
     <section id="contact" ref={root} className="relative overflow-hidden pt-28 pb-10 md:pt-40">
       <div className="wrap">
-        <p className="kicker">
-          <span className="h-px w-8 bg-acc" />
-          Contact
-        </p>
+        <p className="kicker">Contact</p>
         <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 className="c-big text-[clamp(2.8rem,9vw,8rem)] leading-[0.9] font-semibold tracking-[-0.045em]">
-              Let’s work
-              <br />
-              <span className="text-acc">together.</span>
+            <h2 className="c-big text-[clamp(2.6rem,7vw,5.5rem)] leading-[1] font-semibold tracking-[-0.03em]">
+              Let’s talk<span className="text-acc">.</span>
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">
-              I’m open to software, embedded and AI roles, and always happy to talk about a project.
+              I’m open to software, embedded and AI roles, and always happy to talk about a project. Email is the fastest
+              way to reach me.
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-8 inline-block font-mono text-lg break-all text-acc underline decoration-acc/30 underline-offset-8 transition-colors hover:decoration-acc md:text-2xl"
+              className="mt-8 inline-block text-lg font-medium break-all text-acc underline decoration-acc/30 underline-offset-8 transition-colors hover:decoration-acc md:text-2xl"
             >
               {profile.email}
             </a>
@@ -84,17 +80,17 @@ export default function Contact() {
           </div>
           <div className="[perspective:900px]">
             <div className="c-qr panel w-[248px] p-5">
-              <div className="rounded-xl bg-ink p-3">
-                <QRCode size={200} dots="#05070b" corners="#0aa6c9" />
+              <div className="rounded-xl bg-white p-3">
+                <QRCode size={200} dots="#16181c" corners="#c2410c" />
               </div>
-              <p className="mt-3 font-mono text-xs leading-relaxed text-mute">Scan to save my contact card.</p>
+              <p className="mt-3 text-sm leading-relaxed text-mute">Scan to save my contact card.</p>
             </div>
           </div>
         </div>
       </div>
-      <footer className="wrap mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-mute">
+      <footer className="wrap mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6 text-xs text-mute">
         <span>© {new Date().getFullYear()} Preston Leigh</span>
-        <span>React · TypeScript · Three.js · GSAP · Lenis · Tailwind</span>
+        <span>Built by me with React, TypeScript, GSAP and Three.js</span>
         <a
           href="#top"
           className="inline-flex min-h-11 items-center hover:text-acc"

@@ -8,12 +8,19 @@ test('home renders every section and all project titles', async ({ page }) => {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/Preston/i);
-  for (const id of ['about', 'journey', 'work', 'archive', 'contact']) {
+  for (const id of ['about', 'journey', 'work', 'skills', 'education', 'playground', 'archive', 'contact']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
   await expect(page.getByText('Asteroid Mayhem').first()).toBeAttached();
   await expect(page.getByText('Car Rental Store Simulator').first()).toBeAttached();
   expect(errors).toEqual([]);
+});
+
+test('recruiter sections come before the fun ones', async ({ page }) => {
+  await page.goto('./');
+  const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map(s => s.id));
+  expect(order.slice(0, 5)).toEqual(['top', 'journey', 'work', 'skills', 'education']);
+  await expect(page.locator('#top').getByRole('link', { name: /résumé/i })).toBeVisible();
 });
 
 test('no sideways scroll', async ({ page }) => {

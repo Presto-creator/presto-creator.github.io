@@ -26,6 +26,7 @@ export interface Stat {
   fromProjects?: boolean;
 }
 export interface Milestone {
+  kind: 'work' | 'school' | 'early';
   when: string;
   title: string;
   place: string;
@@ -44,8 +45,10 @@ export const profile = {
     github: 'https://github.com/Presto-creator',
     resume: 'https://drive.google.com/drive/folders/1SOspiML_EtJ0C1WPztsug8JnwOhoU2dn?usp=sharing'
   },
-  portrait: 'images/sidepres.PNG',
+  portrait: 'images/preston-portrait.webp',
   portraitAlt: 'Portrait of Preston Leigh',
+  candid: 'images/tallpres.jpg',
+  candidAlt: 'Preston standing by a harbor',
   education: [
     {
       school: 'Georgia Institute of Technology',
@@ -77,18 +80,21 @@ export const story = [
 
 export const timeline: Milestone[] = [
   {
+    kind: 'early',
     when: 'Ages 12–16',
     title: 'The Roblox years',
     place: 'Self-taught',
     text: 'Built parkour and survival games in Lua on Roblox Studio, prototyped iOS apps in Unity, joined the school tech team and built a first gaming PC at 14.'
   },
   {
+    kind: 'early',
     when: 'High school',
     title: 'Tech Team',
     place: 'Student tech specialist',
     text: 'Helped classmates and teachers with hardware, then co-built a Canvas guide for every student when COVID moved school online.'
   },
   {
+    kind: 'work',
     when: 'Jun – Aug 2022',
     title: 'Medtronic',
     place: 'Data Engineer Intern',
@@ -100,9 +106,10 @@ export const timeline: Milestone[] = [
     ]
   },
   {
+    kind: 'work',
     when: 'Mar – Oct 2022',
-    title: 'IEEE UEMCON 2022 paper',
-    place: 'Student research grant · UW–Stout',
+    title: 'UW–Stout · IEEE UEMCON 2022 paper',
+    place: 'Undergraduate Researcher (grant funded)',
     text: 'Led a grant-funded project on deep learning for self-driving car perception and control, from concept through publication.',
     points: [
       'Evaluated CNN architectures and optimizer pairings for real-time robot navigation (PyTorch, JetBot).',
@@ -110,6 +117,7 @@ export const timeline: Milestone[] = [
     ]
   },
   {
+    kind: 'work',
     when: 'Sep 2022 – Jun 2023',
     title: 'Medtronic',
     place: 'Data Engineer (contingent, remote)',
@@ -120,6 +128,7 @@ export const timeline: Milestone[] = [
     ]
   },
   {
+    kind: 'work',
     when: 'Jun – Aug 2023',
     title: 'Medtronic',
     place: 'Software Engineer Intern',
@@ -130,18 +139,21 @@ export const timeline: Milestone[] = [
     ]
   },
   {
+    kind: 'school',
     when: 'Sep 2023 – May 2024',
     title: 'Physical therapy machine repair',
     place: 'Senior team project · UW–Stout',
     text: 'Split the team into mechanical and software groups, and debugged the machine’s registers in its proprietary programming environment.'
   },
   {
+    kind: 'school',
     when: 'May 2024',
     title: 'UW–Stout',
     place: 'B.S. Computer & Electrical Engineering, Honors College',
     text: 'Minors in Computer Science and Mathematics. GPA 3.82, Dean’s List eight times, and a Research Day presenter in 2021 and 2022.'
   },
   {
+    kind: 'work',
     when: 'June 2024 – now',
     title: 'Medtronic',
     place: 'Software Engineer 2',
@@ -155,11 +167,19 @@ export const timeline: Milestone[] = [
     ]
   },
   {
+    kind: 'school',
     when: 'January 2027',
     title: 'Georgia Tech OMSCS',
     place: 'M.S. Computer Science · Artificial Intelligence',
     text: 'Starting an online master’s in computer science with an AI specialization, while working full time.'
   }
+];
+
+export const honors = [
+  'Published and presented “Deep Learning for Implementing Self-Driving Cars” at IEEE UEMCON 2022.',
+  'Student Research Grant recipient; presented at UW–Stout Research Day in 2021 and 2022.',
+  'Honors College graduate with a 3.82 GPA, on the Dean’s List eight times.',
+  'Senior project: repaired a physical therapy machine, splitting the team into mechanical and software groups and debugging the machine’s registers.'
 ];
 
 export const stats: Stat[] = [

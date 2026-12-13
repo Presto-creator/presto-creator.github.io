@@ -66,13 +66,13 @@ export default function Skills() {
           label="Skills"
           intro="What I use at work and in my projects. Highlighted skills link to projects on this site; pick one to see them."
         >
-          From <em>pipelines</em> to deep learning.
+          What I work with
         </Heading>
         <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
           <div className="skill-groups panel space-y-6 p-5 md:p-8">
             {groups.map(([k, label]) => (
               <div key={k} className="grid gap-3 md:grid-cols-[130px_1fr] md:items-start">
-                <p className="pt-2.5 font-mono text-xs tracking-wider text-mute uppercase">{label}</p>
+                <p className="pt-2.5 text-sm font-semibold text-ink/80">{label}</p>
                 <ul className="flex flex-wrap gap-2">
                   {skills[k].map(s => {
                     const linked = s in tagsFor;
@@ -98,7 +98,7 @@ export default function Skills() {
             ))}
           </div>
           <aside className="panel p-5 md:p-6" aria-live="polite">
-            <p className="font-mono text-xs tracking-wider text-mute uppercase">Used in</p>
+            <p className="text-sm font-semibold text-ink/80">Used in</p>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={pick ?? 'none'}

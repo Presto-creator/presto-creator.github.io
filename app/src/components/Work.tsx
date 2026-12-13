@@ -100,9 +100,9 @@ export default function Work() {
       <div className="wrap">
         <Heading
           label="Selected projects"
-          intro="Research, hardware, web and games. Pick a project below, or use the arrow keys, to see what it is and what I built."
+          intro="Research, hardware, web and games. Pick one below, or use the arrow keys, to see what it is and what I built."
         >
-          Things I’ve <em>built.</em>
+          Projects I’m proud of
         </Heading>
 
         <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
@@ -112,7 +112,7 @@ export default function Work() {
               type="button"
               aria-pressed={f === filter}
               onClick={() => choose(f)}
-              className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${f === filter ? 'border-acc bg-acc text-bg' : 'border-white/15 text-mute hover:text-ink'}`}
+              className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${f === filter ? 'border-acc bg-acc text-white' : 'border-ink/15 text-mute hover:text-ink'}`}
             >
               {f}
             </button>
@@ -127,6 +127,7 @@ export default function Work() {
                   key={p.id}
                   src={p.image}
                   alt=""
+                  onError={e => (e.currentTarget.style.visibility = 'hidden')}
                   className="aspect-[16/10] h-full w-full object-cover"
                   initial={{ opacity: 0, scale: 1.05 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -144,14 +145,14 @@ export default function Work() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
               >
-                <p className="font-mono text-xs text-mute">
+                <p className="text-xs text-mute">
                   {String(idx + 1).padStart(2, '0')} / {String(shown.length).padStart(2, '0')}
                 </p>
                 <h3 className="mt-3 text-2xl leading-tight font-semibold tracking-tight md:text-3xl">{p.title}</h3>
                 {p.note && <p className="mt-1 text-sm text-acc">{p.note}</p>}
                 <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
                   {p.tags.map(t => (
-                    <li key={t} className="rounded-full bg-acc/10 px-2.5 py-1 font-mono text-[11px] text-acc">
+                    <li key={t} className="rounded-full bg-acc/10 px-2.5 py-1 text-[11px] text-acc">
                       {t}
                     </li>
                   ))}
@@ -183,18 +184,19 @@ export default function Work() {
                 type="button"
                 onClick={() => setCurId(f.id)}
                 aria-pressed={f.id === p.id}
-                className={`group block w-[190px] rounded-2xl border p-2 text-left transition-colors md:w-[210px] ${f.id === p.id ? 'border-acc bg-acc/10' : 'border-white/10 bg-panel hover:border-white/30'}`}
+                className={`group block w-[190px] rounded-2xl border p-2 text-left transition-colors md:w-[210px] ${f.id === p.id ? 'border-acc bg-acc/10' : 'border-ink/10 bg-panel hover:border-ink/30'}`}
               >
                 <span className="block overflow-hidden rounded-xl">
                   <img
                     src={f.image}
                     alt=""
                     loading="lazy"
+                    onError={e => (e.currentTarget.style.visibility = 'hidden')}
                     className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </span>
                 <span className="mt-2 line-clamp-2 block min-h-[2.6em] px-1 text-sm leading-snug font-medium">
-                  <span className="mr-1.5 font-mono text-xs text-mute">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="mr-1.5 text-xs text-mute">{String(i + 1).padStart(2, '0')}</span>
                   {f.title}
                 </span>
               </button>
