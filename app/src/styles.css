@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f4f5f1;
+  --color-card: #ffffff;
+  --color-ink: #0f1729;
+  --color-mute: #5b6475;
+  --color-rule: #d8dbd3;
+  --color-blue: #2346ff;
+  --color-blue-soft: #e3e8ff;
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-blue);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(1280px, 100% - 40px);
+    margin-inline: auto;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  .h2 {
+    font-size: clamp(2.4rem, 6.2vw, 5.4rem);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+  .h2 i {
+    font-weight: 400;
+    color: var(--color-blue);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.3rem;
+    border-radius: 999px;
+    font-weight: 500;
+    border: 1px solid var(--color-ink);
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .btn:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn--blue {
+    background: var(--color-blue);
+    border-color: var(--color-blue);
+    color: #fff;
+  }
+  .btn--blue:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .plink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    background: var(--color-blue-soft);
+    color: var(--color-blue);
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .plink:hover {
+    background: var(--color-blue);
+    color: #fff;
+  }
+  .sheet {
+    background: var(--color-card);
+    border: 1px solid var(--color-rule);
+    border-radius: 20px;
+  }
+  .split-mask {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+}
+
+/* Drafting-paper grid */
+.grid-paper {
+  background-image:
+    linear-gradient(rgb(35 70 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(35 70 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(rgb(35 70 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(35 70 255 / 0.03) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+}
+
+/* Dimension line: a thin rule with arrowheads at both ends */
+.dim {
+  position: absolute;
+  color: var(--color-blue);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+.dim::before,
+.dim::after {
+  content: '';
+  position: absolute;
+  border: 5px solid transparent;
+}
+
+/* Flip cards */
+.flip {
+  perspective: 1400px;
+}
+.flip-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
