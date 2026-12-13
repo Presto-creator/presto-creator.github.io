@@ -63,8 +63,8 @@ export default function Contact() {
               Let’s talk<span className="text-acc">.</span>
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">
-              I’m open to software, embedded and AI roles, and always happy to talk about a project. Email is the fastest
-              way to reach me.
+              I’m open to software, embedded and AI roles, and always happy to talk about a project. Email is the
+              fastest way to reach me.
             </p>
             <a
               href={`mailto:${profile.email}`}
@@ -90,7 +90,6 @@ export default function Contact() {
       </div>
       <footer className="wrap mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6 text-xs text-mute">
         <span>© {new Date().getFullYear()} Preston Leigh</span>
-        <span>Built by me with React, TypeScript, GSAP and Three.js</span>
         <a
           href="#top"
           className="inline-flex min-h-11 items-center hover:text-acc"

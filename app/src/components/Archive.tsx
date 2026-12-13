@@ -75,7 +75,7 @@ export default function Archive() {
       ))}
       <div className="wrap">
         <Heading label="Archive" intro="Coursework, early Roblox and Unity games, and projects outside of code.">
-          Everything else I’ve made
+          Other projects
         </Heading>
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Project groups">
           {categoryKeys.map(k => (

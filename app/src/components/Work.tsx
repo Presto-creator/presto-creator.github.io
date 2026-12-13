@@ -98,11 +98,8 @@ export default function Work() {
   return (
     <section id="work" ref={root} className="py-24 md:py-32">
       <div className="wrap">
-        <Heading
-          label="Selected projects"
-          intro="Research, hardware, web and games. Pick one below, or use the arrow keys, to see what it is and what I built."
-        >
-          Projects I’m proud of
+        <Heading label="Projects" intro="Research, hardware, web and game projects.">
+          Selected projects
         </Heading>
 
         <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects">

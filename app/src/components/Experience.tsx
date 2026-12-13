@@ -63,7 +63,7 @@ export default function Experience() {
           label="Experience"
           intro="Four years at Medtronic across data, release and software engineering, plus published research along the way."
         >
-          What I’ve done at work
+          Work experience
         </Heading>
         <dl className="mb-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {stats.map(s => (

@@ -39,7 +39,7 @@ export default function About() {
   return (
     <section id="about" ref={root} className="py-20 md:py-28">
       <div className="wrap">
-        <Heading label="About me">The person behind the résumé</Heading>
+        <Heading label="About me">A bit more about me</Heading>
         <div className="grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16">
           <div className="mx-auto w-full max-w-[300px] md:mx-0 md:max-w-sm">
             <div

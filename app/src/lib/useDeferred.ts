@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import type React from 'react';
 
 // Returns true once the page has loaded and gone quiet, or as soon as the
 // visitor scrolls, taps or types. Heavy extras (the WebGL scene) wait for it,
@@ -34,30 +33,4 @@ export function useDeferredMount(delay = 2500) {
     };
   }, [delay]);
   return ready;
-}
-
-// Returns true once the element comes within `margin` of the viewport, and
-// stays true. Used to load the 3D scene only when someone scrolls down to it.
-export function useNearView<T extends Element>(ref: React.RefObject<T | null>, margin = '400px') {
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || near) return;
-    if (!('IntersectionObserver' in window)) {
-      setNear(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      entries => {
-        if (entries.some(e => e.isIntersecting)) {
-          setNear(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: margin }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref, margin, near]);
-  return near;
 }

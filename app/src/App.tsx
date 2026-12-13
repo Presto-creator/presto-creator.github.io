@@ -8,7 +8,6 @@ import Skills from './components/Skills';
 import Archive from './components/Archive';
 import Contact from './components/Contact';
 import Education from './components/Education';
-import Playground from './components/Playground';
 
 export default function App() {
   useSmoothScroll();
@@ -23,7 +22,6 @@ export default function App() {
         <Skills />
         <Education />
         <About />
-        <Playground />
         <Archive />
         <Contact />
       </main>
