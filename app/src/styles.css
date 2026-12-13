@@ -139,8 +139,8 @@
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgb(77 225 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(77 225 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(rgb(77 225 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(77 225 255 / 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
 }
@@ -164,40 +164,35 @@
   opacity: 1;
 }
 
-.keycap {
-  position: relative;
-  min-height: 44px;
-  padding: 0.55rem 0.95rem;
-  border-radius: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  background: var(--color-panel-2);
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--color-mute);
   border: 1px solid rgb(255 255 255 / 0.08);
-  box-shadow:
-    0 3px 0 rgb(0 0 0 / 0.6),
-    inset 0 1px 0 rgb(255 255 255 / 0.05);
+  background: var(--color-panel-2);
+}
+.chip--link {
+  color: var(--color-ink);
+  border-color: rgb(77 225 255 / 0.35);
+  cursor: pointer;
   transition:
     background 0.25s,
     color 0.25s,
-    box-shadow 0.25s,
-    border-color 0.25s;
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
-.keycap:hover,
-.keycap.is-lit {
+.chip--link:hover {
+  border-color: var(--color-acc);
+}
+.chip--link.is-on {
   color: var(--color-bg);
   background: var(--color-acc);
   border-color: var(--color-acc);
-  box-shadow:
-    0 0 24px rgb(77 225 255 / 0.55),
-    0 3px 0 var(--color-acc-deep);
-}
-.keycap:active {
-  animation: press 0.18s;
-}
-@keyframes press {
-  50% {
-    translate: 0 2px;
-  }
+  box-shadow: 0 0 22px rgb(77 225 255 / 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,19 +202,6 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.sp-node rect {
-  fill: var(--color-bg);
-  stroke: rgb(255 255 255 / 0.18);
-  stroke-width: 2;
-  transition:
-    fill 0.4s,
-    stroke 0.4s;
-}
-.sp-node.is-on rect {
-  fill: var(--color-acc);
-  stroke: var(--color-acc);
 }
 
 /* The 3D scene mounts after load and fades in. */
@@ -235,4 +217,16 @@
   .scene-fade {
     animation: none;
   }
+}
+
+.xp-dot {
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.xp-item.is-on .xp-dot {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+  box-shadow: 0 0 18px rgb(77 225 255 / 0.6);
 }

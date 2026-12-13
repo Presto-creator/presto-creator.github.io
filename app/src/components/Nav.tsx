@@ -2,14 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { gsap, onAnchorClick, ScrollTrigger } from '../lib/smooth';
 import { profile } from '../data';
-import SoundToggle from './SoundToggle';
-import { sound } from '../lib/sound';
 
 const links = [
+  ['work', 'Projects'],
+  ['journey', 'Experience'],
   ['about', 'About'],
-  ['journey', 'Journey'],
-  ['work', 'Work'],
-  ['archive', 'Archive'],
+  ['skills', 'Skills'],
   ['contact', 'Contact']
 ] as const;
 
@@ -40,7 +38,6 @@ export default function Nav() {
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
-    sound.play('click');
     onAnchorClick(e);
   };
 
@@ -48,12 +45,12 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div ref={bar} className="h-[2px] origin-left scale-x-0 bg-acc" />
       <nav className="wrap mt-3 flex items-center justify-between gap-3 rounded-full border border-white/10 bg-bg/70 py-2 pr-2 pl-4 backdrop-blur-xl">
-        <a href="#top" onClick={go} className="flex min-h-11 items-center gap-2.5 font-mono text-sm">
+        <a href="#top" onClick={go} className="flex min-h-11 items-center gap-2.5 text-sm font-medium">
           <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
             <rect x="9" y="9" width="14" height="14" rx="2.5" fill="none" stroke="var(--color-acc)" strokeWidth="2" />
             <path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="var(--color-acc)" strokeWidth="2" strokeLinecap="round" />
           </svg>
-          <span>preston.leigh</span>
+          <span>Preston Leigh</span>
         </a>
         <ul className="hidden items-center gap-1 md:flex">
           {links.map(([id, label]) => (
@@ -76,7 +73,6 @@ export default function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-1.5">
-          <SoundToggle className="grid size-11 place-items-center rounded-full text-mute transition-colors hover:text-acc" />
           <a
             className="btn btn--solid hidden !min-h-11 sm:inline-flex"
             href={profile.links.resume}
@@ -122,7 +118,6 @@ export default function Nav() {
                 animate={{ opacity: 1, x: 0, transition: { delay: 0.04 * i } }}
               >
                 {label}
-                <span className="font-mono text-xs text-mute">0{i + 1}</span>
               </motion.a>
             ))}
             <a

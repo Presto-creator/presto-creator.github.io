@@ -3,8 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { Flip } from 'gsap/Flip';
 import { AnimatePresence, motion } from 'motion/react';
 import { gsap, reducedMotion, ScrollTrigger } from '../lib/smooth';
-import { featured, type Project } from '../data';
-import { sound } from '../lib/sound';
+import { featured } from '../data';
 import ProjectLinks from './ProjectLinks';
 import Heading from './Heading';
 
@@ -18,59 +17,29 @@ const filters: Record<string, string[] | null> = {
   Research: ['self-driving', 'golf']
 };
 
-function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
-  const move = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
-  return (
-    <button
-      type="button"
-      data-flip-id={p.id}
-      onPointerMove={move}
-      onPointerEnter={() => sound.tick(i)}
-      onClick={onOpen}
-      className={`work-card spot panel group flex flex-col p-3 text-left ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
-    >
-      <motion.div layoutId={`img-${p.id}`} className="relative overflow-hidden rounded-2xl">
-        <img
-          src={p.image}
-          alt=""
-          loading="lazy"
-          className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${i === 0 ? 'aspect-[16/10]' : 'aspect-[16/11]'}`}
-        />
-        <span className="absolute top-3 left-3 rounded-full bg-bg/80 px-2.5 py-1 font-mono text-[11px] text-acc backdrop-blur">
-          {String(i + 1).padStart(2, '0')}
-        </span>
-      </motion.div>
-      <div className="flex flex-1 flex-col p-3 pt-4">
-        <h3 className={`font-semibold tracking-tight ${i === 0 ? 'text-2xl md:text-3xl' : 'text-xl'}`}>{p.title}</h3>
-        {p.note && <p className="mt-1 font-mono text-xs text-acc">{p.note}</p>}
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-mute">{p.text}</p>
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <span className="font-mono text-[11px] text-mute uppercase">{p.tags.join(' · ')}</span>
-          <span className="grid size-9 place-items-center rounded-full border border-white/15 transition-colors group-hover:border-acc group-hover:bg-acc group-hover:text-bg">
-            +
-          </span>
-        </div>
-      </div>
-    </button>
-  );
-}
-
+// A project viewer: the selected project fills the screen above, and the strip
+// below lets you flip through the rest (arrow keys work too).
 export default function Work() {
   const root = useRef<HTMLElement>(null);
+  const strip = useRef<HTMLUListElement>(null);
   const [filter, setFilter] = useState('All');
-  const [open, setOpen] = useState<Project | null>(null);
-  const flipState = useRef<Flip.FlipState | null>(null);
   const shown = featured.filter(p => !filters[filter] || filters[filter]!.includes(p.id));
+  const [curId, setCurId] = useState(featured[0].id);
+  const flipState = useRef<Flip.FlipState | null>(null);
+  const idx = Math.max(
+    0,
+    shown.findIndex(p => p.id === curId)
+  );
+  const p = shown[idx];
+
+  const go = (n: number) => setCurId(shown[(n + shown.length) % shown.length].id);
 
   const choose = (f: string) => {
     if (f === filter) return;
-    sound.play('click');
-    flipState.current = Flip.getState('.work-card');
+    flipState.current = Flip.getState('.thumb');
     setFilter(f);
+    const next = featured.filter(x => !filters[f] || filters[f]!.includes(x.id));
+    if (!next.some(x => x.id === curId)) setCurId(next[0].id);
   };
 
   useEffect(() => {
@@ -79,125 +48,160 @@ export default function Work() {
     flipState.current = null;
     if (reducedMotion()) return;
     Flip.from(state, {
-      targets: '.work-card',
-      duration: 0.7,
+      targets: '.thumb',
+      duration: 0.6,
       ease: 'expo.inOut',
       absolute: true,
-      scale: true,
-      onEnter: els => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5 }),
-      onLeave: els => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.35 }),
+      onEnter: els => gsap.fromTo(els, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45 }),
+      onLeave: els => gsap.to(els, { opacity: 0, scale: 0.85, duration: 0.3 }),
       onComplete: () => ScrollTrigger.refresh()
     });
   }, [filter]);
 
+  // Keep the selected thumbnail in view inside the strip.
   useEffect(() => {
-    if (!open) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
-    window.addEventListener('keydown', esc);
-    window.__lenis?.stop();
-    return () => {
-      window.removeEventListener('keydown', esc);
-      window.__lenis?.start();
-    };
-  }, [open]);
+    const el = strip.current?.querySelector<HTMLElement>(`[data-id="${curId}"]`);
+    const box = strip.current;
+    if (!el || !box) return;
+    const left = el.offsetLeft - (box.clientWidth - el.clientWidth) / 2;
+    box.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }, [curId, filter]);
 
   useGSAP(
     () => {
       if (reducedMotion()) return;
-      gsap.from('.work-card', {
+      gsap.from('.viewer', {
+        y: 50,
         opacity: 0,
-        y: 40,
-        stagger: 0.07,
-        duration: 1,
+        duration: 1.1,
         ease: 'expo.out',
-        scrollTrigger: { trigger: '.work-grid', start: 'top 80%' }
+        scrollTrigger: { trigger: '.viewer', start: 'top 85%' }
+      });
+      gsap.from('.thumb', {
+        y: 30,
+        opacity: 0,
+        stagger: 0.05,
+        duration: 0.8,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.thumbs', start: 'top 92%' }
       });
     },
     { scope: root }
   );
 
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    go(idx + (e.key === 'ArrowRight' ? 1 : -1));
+  };
+
   return (
-    <section id="work" ref={root} className="py-24 md:py-36">
+    <section id="work" ref={root} className="py-24 md:py-32">
       <div className="wrap">
-        <Heading n="03" label="Selected work">
-          Things I’ve <em>built</em>, tested and shipped.
+        <Heading
+          label="Selected projects"
+          intro="Research, hardware, web and games. Pick a project below, or use the arrow keys, to see what it is and what I built."
+        >
+          Things I’ve <em>built.</em>
         </Heading>
-        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+
+        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {Object.keys(filters).map(f => (
             <button
               key={f}
               type="button"
               aria-pressed={f === filter}
               onClick={() => choose(f)}
-              className={`min-h-11 rounded-full border px-4 font-mono text-sm transition-colors ${f === filter ? 'border-acc bg-acc text-bg' : 'border-white/15 text-mute hover:text-ink'}`}
+              className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${f === filter ? 'border-acc bg-acc text-bg' : 'border-white/15 text-mute hover:text-ink'}`}
             >
               {f}
             </button>
           ))}
         </div>
-        <div className="work-grid grid auto-rows-auto gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {shown.map((p, i) => (
-            <Card
-              key={p.id}
-              p={p}
-              i={i}
-              onOpen={() => {
-                sound.play('open');
-                setOpen(p);
-              }}
-            />
-          ))}
-        </div>
-      </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm md:items-center md:p-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={open.title}
-              className="panel max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-b-none !bg-panel p-4 md:rounded-b-[22px] md:p-6"
-              initial={{ y: 60, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 60, opacity: 0 }}
-              transition={{ type: 'spring', bounce: 0.18, duration: 0.6 }}
-              onClick={e => e.stopPropagation()}
-              data-lenis-prevent
-            >
-              <motion.div layoutId={`img-${open.id}`} className="overflow-hidden rounded-2xl">
-                <img src={open.image} alt="" className="aspect-[16/9] w-full object-cover" />
-              </motion.div>
-              <div className="p-2 pt-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-3xl font-semibold tracking-tight">{open.title}</h3>
-                    {open.note && <p className="mt-1 font-mono text-sm text-acc">{open.note}</p>}
-                  </div>
-                  <button
-                    type="button"
-                    autoFocus
-                    onClick={() => setOpen(null)}
-                    className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 hover:border-acc"
-                    aria-label="Close"
-                  >
-                    ✕
+        <div className="viewer panel overflow-hidden" onKeyDown={onKey} aria-live="polite">
+          <div className="grid lg:grid-cols-[1.25fr_1fr]">
+            <div className="relative overflow-hidden bg-panel-2">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.img
+                  key={p.id}
+                  src={p.image}
+                  alt=""
+                  className="aspect-[16/10] h-full w-full object-cover"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                />
+              </AnimatePresence>
+            </div>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={p.id}
+                className="flex flex-col p-6 md:p-8"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+              >
+                <p className="font-mono text-xs text-mute">
+                  {String(idx + 1).padStart(2, '0')} / {String(shown.length).padStart(2, '0')}
+                </p>
+                <h3 className="mt-3 text-2xl leading-tight font-semibold tracking-tight md:text-3xl">{p.title}</h3>
+                {p.note && <p className="mt-1 text-sm text-acc">{p.note}</p>}
+                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
+                  {p.tags.map(t => (
+                    <li key={t} className="rounded-full bg-acc/10 px-2.5 py-1 font-mono text-[11px] text-acc">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 leading-relaxed text-ink/85">{p.text}</p>
+                <ProjectLinks links={p.links} className="mt-5" />
+                <div className="mt-auto flex gap-2 pt-6">
+                  <button type="button" className="btn !px-4" onClick={() => go(idx - 1)} aria-label="Previous project">
+                    ←
+                  </button>
+                  <button type="button" className="btn !px-4" onClick={() => go(idx + 1)} aria-label="Next project">
+                    →
                   </button>
                 </div>
-                <p className="mt-4 text-lg leading-relaxed">{open.text}</p>
-                <p className="mt-4 font-mono text-xs text-mute uppercase">{open.tags.join(' · ')}</p>
-                <ProjectLinks links={open.links} className="mt-5" />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <ul
+          ref={strip}
+          className="thumbs relative mt-4 flex snap-x gap-3 overflow-x-auto pb-3 [scrollbar-width:thin]"
+          aria-label="Projects"
+          data-lenis-prevent-horizontal
+        >
+          {shown.map((f, i) => (
+            <li key={f.id} className="thumb shrink-0 snap-start" data-id={f.id} data-flip-id={f.id}>
+              <button
+                type="button"
+                onClick={() => setCurId(f.id)}
+                aria-pressed={f.id === p.id}
+                className={`group block w-[190px] rounded-2xl border p-2 text-left transition-colors md:w-[210px] ${f.id === p.id ? 'border-acc bg-acc/10' : 'border-white/10 bg-panel hover:border-white/30'}`}
+              >
+                <span className="block overflow-hidden rounded-xl">
+                  <img
+                    src={f.image}
+                    alt=""
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </span>
+                <span className="mt-2 line-clamp-2 block min-h-[2.6em] px-1 text-sm leading-snug font-medium">
+                  <span className="mr-1.5 font-mono text-xs text-mute">{String(i + 1).padStart(2, '0')}</span>
+                  {f.title}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

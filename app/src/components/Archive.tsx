@@ -3,7 +3,6 @@ import { useGSAP } from '@gsap/react';
 import { gsap, reducedMotion, ScrollTrigger } from '../lib/smooth';
 import { categories, categoryKeys, nonCodingArchive, type Project } from '../data';
 import { useArchive } from '../lib/useArchive';
-import { sound } from '../lib/sound';
 import ProjectLinks from './ProjectLinks';
 import Heading from './Heading';
 
@@ -75,8 +74,8 @@ export default function Archive() {
         <span key={k} id={k} className="absolute top-0" aria-hidden="true" />
       ))}
       <div className="wrap">
-        <Heading n="05" label="Archive">
-          Every project, <em>first commit</em> to latest.
+        <Heading label="All projects" intro="Coursework, early Roblox and Unity games, and projects outside of code.">
+          The full <em>archive.</em>
         </Heading>
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Project groups">
           {categoryKeys.map(k => (
@@ -85,10 +84,7 @@ export default function Archive() {
               type="button"
               role="tab"
               aria-selected={tab === k}
-              onClick={() => {
-                sound.play('click');
-                setTab(k);
-              }}
+              onClick={() => setTab(k)}
               className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${tab === k ? 'border-acc bg-acc text-bg' : 'border-white/15 text-mute hover:text-ink'}`}
             >
               {categories[k].label}
@@ -104,7 +100,7 @@ export default function Archive() {
         <div role="tabpanel">
           <ul className="mt-8 border-t border-white/10">
             {list.map((p, i) => (
-              <Row key={p.id} p={p} i={i} open={open === p.id} onToggle={() => (sound.play('click'), toggle(p.id))} />
+              <Row key={p.id} p={p} i={i} open={open === p.id} onToggle={() => toggle(p.id)} />
             ))}
           </ul>
         </div>

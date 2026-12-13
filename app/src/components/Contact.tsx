@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, reducedMotion } from '../lib/smooth';
 import { profile } from '../data';
-import { sound } from '../lib/sound';
 import QRCode from './QRCode';
 
 function Magnet({ children, href }: { children: React.ReactNode; href: string }) {
@@ -25,7 +24,6 @@ function Magnet({ children, href }: { children: React.ReactNode; href: string })
       className="btn"
       onPointerMove={move}
       onPointerLeave={() => gsap.to(el.current, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1,0.4)' })}
-      onClick={() => sound.play('click')}
     >
       {children}
     </a>
@@ -59,21 +57,22 @@ export default function Contact() {
     <section id="contact" ref={root} className="relative overflow-hidden pt-28 pb-10 md:pt-40">
       <div className="wrap">
         <p className="kicker">
-          <b>06</b>
-          <span className="h-px w-8 bg-white/20" />
+          <span className="h-px w-8 bg-acc" />
           Contact
         </p>
         <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h2 className="c-big text-[clamp(2.8rem,9vw,8rem)] leading-[0.9] font-semibold tracking-[-0.045em]">
-              Let’s build
+              Let’s work
               <br />
-              something <span className="text-acc">real.</span>
+              <span className="text-acc">together.</span>
             </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">
+              I’m open to software, embedded and AI roles, and always happy to talk about a project.
+            </p>
             <a
               href={`mailto:${profile.email}`}
               className="mt-8 inline-block font-mono text-lg break-all text-acc underline decoration-acc/30 underline-offset-8 transition-colors hover:decoration-acc md:text-2xl"
-              onClick={() => sound.play('coin')}
             >
               {profile.email}
             </a>
@@ -88,9 +87,7 @@ export default function Contact() {
               <div className="rounded-xl bg-ink p-3">
                 <QRCode size={200} dots="#05070b" corners="#0aa6c9" />
               </div>
-              <p className="mt-3 font-mono text-xs leading-relaxed text-mute">
-                Scan to save my contact card. <span className="text-acc">vCard · 3.0</span>
-              </p>
+              <p className="mt-3 font-mono text-xs leading-relaxed text-mute">Scan to save my contact card.</p>
             </div>
           </div>
         </div>

@@ -42,3 +42,19 @@ test('contact QR code renders', async ({ page }) => {
   await page.goto('./#contact');
   await expect(page.locator('[data-qr] svg, [data-qr] canvas').first()).toBeAttached({ timeout: 10_000 });
 });
+
+test('project viewer steps through projects', async ({ page }) => {
+  await page.goto('./#work');
+  const viewer = page.locator('.viewer');
+  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Self-Driving');
+  await viewer.getByRole('button', { name: 'Next project' }).click();
+  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Phoenix');
+  await page.locator('#work').getByRole('button', { name: 'Games', exact: true }).click();
+  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Asteroid Mayhem');
+});
+
+test('skills list the projects that used them', async ({ page }) => {
+  await page.goto('./#skills');
+  await page.locator('#skills').getByRole('button', { name: 'Lua', exact: true }).click();
+  await expect(page.locator('#skills aside')).toContainText('Vent Escape');
+});

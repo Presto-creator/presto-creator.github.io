@@ -1,79 +1,127 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { gsap, reducedMotion } from '../lib/smooth';
-import { skills } from '../data';
-import { sound } from '../lib/sound';
+import { projects, skills } from '../data';
 import Heading from './Heading';
 
 const groups: [string, string][] = [
   ['languages', 'Languages'],
   ['tools', 'Tools'],
   ['engineering', 'Engineering'],
-  ['people', 'People']
+  ['people', 'Leadership']
 ];
 
-// A keyboard of skills. Hover or tap a key to light it; press "Run diagnostics"
-// to sweep a signal across every key.
+// Which project tags count as using a skill.
+const tagsFor: Record<string, string[]> = {
+  'C++': ['C++'],
+  Java: ['Java', 'JavaFX'],
+  JavaScript: ['JavaScript'],
+  'HTML & CSS': ['HTML', 'CSS'],
+  Lua: ['Lua'],
+  JavaFX: ['JavaFX'],
+  Arduino: ['Arduino'],
+  Unity: ['Unity'],
+  'Roblox Studio': ['Roblox'],
+  'Data structures': ['Data structures'],
+  'Machine learning': ['Deep learning'],
+  'Embedded systems': ['Arduino', 'Robotics'],
+  'Circuit design': ['Arduino', 'Hardware'],
+  Research: ['Research'],
+  Teamwork: ['Teamwork', 'Team lead']
+};
+
+// Skills as chips. Picking one lists the projects on this site that used it.
 export default function Skills() {
   const root = useRef<HTMLElement>(null);
-  const [running, setRunning] = useState(false);
+  const [pick, setPick] = useState<string | null>(null);
+  const used = useMemo(() => {
+    if (!pick) return [];
+    const tags = tagsFor[pick] ?? [];
+    return projects.filter(p => p.tags.some(t => tags.includes(t)));
+  }, [pick]);
 
   useGSAP(
     () => {
       if (reducedMotion()) return;
-      gsap.from('.keycap', {
+      gsap.from('.chip', {
         opacity: 0,
-        y: 16,
+        y: 14,
         duration: 0.6,
-        stagger: { each: 0.02, from: 'random' },
-        ease: 'back.out(2)',
-        scrollTrigger: { trigger: '.keys', start: 'top 80%' }
+        stagger: 0.015,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.skill-groups', start: 'top 82%' }
       });
     },
     { scope: root }
   );
 
-  const sweep = () => {
-    if (running) return;
-    setRunning(true);
-    const keys = gsap.utils.toArray<HTMLElement>('.keycap', root.current);
-    keys.forEach((k, i) =>
-      gsap.delayedCall(i * 0.035, () => {
-        k.classList.add('is-lit');
-        if (i % 3 === 0) sound.tick(i / 3);
-        gsap.delayedCall(0.28, () => k.classList.remove('is-lit'));
-      })
-    );
-    gsap.delayedCall(keys.length * 0.035 + 0.3, () => setRunning(false));
-  };
-
   return (
     <section id="skills" ref={root} className="py-24 md:py-32">
       <div className="wrap">
-        <Heading n="04" label="Toolkit">
-          A full stack from <em>logic gates</em> to deep learning.
+        <Heading label="Skills" intro="Pick a skill to see which projects on this site used it.">
+          From <em>logic gates</em> to deep learning.
         </Heading>
-        <div className="keys panel space-y-6 p-5 md:p-8">
-          {groups.map(([k, label], gi) => (
-            <div key={k} className="grid gap-3 md:grid-cols-[150px_1fr] md:items-start">
-              <p className="pt-3 font-mono text-xs tracking-wider text-mute uppercase">{label}</p>
-              <ul className="flex flex-wrap gap-2.5">
-                {skills[k].map((s, i) => (
-                  <li key={s}>
-                    <button type="button" className="keycap" onPointerEnter={() => sound.tick(gi * 3 + i)}>
-                      {s}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-            <p className="font-mono text-xs text-mute">Self-test passes in C++, Python, Java and a lot of coffee.</p>
-            <button type="button" className="btn" onClick={sweep} disabled={running}>
-              {running ? 'Running…' : 'Run diagnostics'}
-            </button>
+        <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="skill-groups panel space-y-6 p-5 md:p-8">
+            {groups.map(([k, label]) => (
+              <div key={k} className="grid gap-3 md:grid-cols-[130px_1fr] md:items-start">
+                <p className="pt-2.5 font-mono text-xs tracking-wider text-mute uppercase">{label}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {skills[k].map(s => {
+                    const linked = s in tagsFor;
+                    return (
+                      <li key={s}>
+                        {linked ? (
+                          <button
+                            type="button"
+                            aria-pressed={pick === s}
+                            onClick={() => setPick(p => (p === s ? null : s))}
+                            className={`chip chip--link ${pick === s ? 'is-on' : ''}`}
+                          >
+                            {s}
+                          </button>
+                        ) : (
+                          <span className="chip">{s}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
+          <aside className="panel p-5 md:p-6" aria-live="polite">
+            <p className="font-mono text-xs tracking-wider text-mute uppercase">Used in</p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={pick ?? 'none'}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                {pick ? (
+                  <>
+                    <p className="mt-3 text-2xl font-semibold text-acc">{pick}</p>
+                    <ul className="mt-4 space-y-2">
+                      {used.map(p => (
+                        <li key={p.id} className="flex items-baseline gap-2 text-sm leading-snug">
+                          <span className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-acc" />
+                          {p.title}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p className="mt-3 leading-relaxed text-mute">
+                    Highlighted skills link to projects. Pick one, like <b className="text-ink">C++</b> or{' '}
+                    <b className="text-ink">Machine learning</b>.
+                  </p>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </aside>
         </div>
       </div>
     </section>
