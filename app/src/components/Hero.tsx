@@ -10,10 +10,10 @@ const ChipScene = lazy(() => import('./ChipScene'));
 
 // The four facts a recruiter should take away in the first five seconds.
 const highlights = [
-  { k: 'Now', v: 'Software Engineer II', d: 'Medtronic · since 2022' },
-  { k: 'Degree', v: 'B.S. CompE + EE, Honors', d: 'UW–Stout · 2024' },
-  { k: 'Next', v: 'M.S. CS, AI focus', d: 'Georgia Tech OMSCS · 2027' },
-  { k: 'Leadership', v: 'Hackathon lead organizer', d: '4 interns mentored' }
+  { k: 'Now', v: 'Software Engineer 2', d: 'Medtronic · 4+ years' },
+  { k: 'Research', v: 'IEEE UEMCON 2022', d: 'Deep learning paper' },
+  { k: 'Degree', v: 'B.S. CompE + EE, Honors', d: 'UW–Stout · GPA 3.82' },
+  { k: 'Next', v: 'M.S. CS, AI focus', d: 'Georgia Tech · Jan 2027' }
 ];
 
 export default function Hero() {
@@ -64,8 +64,8 @@ export default function Hero() {
         </h1>
         <div className="hero-sub mt-7 max-w-xl">
           <p className="text-lg leading-relaxed text-ink/85 md:text-xl">
-            I build software for medical devices at Medtronic. My background runs from circuits and embedded systems to
-            deep learning research, and I’m starting a master’s in AI at Georgia Tech.
+            I build CI/CD, release automation and data tooling for regulated medical software at Medtronic. I’m an
+            IEEE-published deep learning researcher, starting a master’s in AI at Georgia Tech in January 2027.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn--solid" href="#work" onClick={onAnchorClick}>

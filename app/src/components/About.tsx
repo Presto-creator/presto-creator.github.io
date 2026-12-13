@@ -40,8 +40,7 @@ export default function About() {
       });
       gsap.utils.toArray<HTMLElement>('.stat-n').forEach(el => {
         const end = Number(el.dataset.v);
-        const plain = el.dataset.plain === '1';
-        const o = { v: plain ? end - 8 : 0 };
+        const o = { v: 0 };
         gsap.to(o, {
           v: end,
           duration: 1.6,
@@ -75,9 +74,11 @@ export default function About() {
                 <div key={s.label} className="bg-bg p-5">
                   <dt className="text-xs text-mute">{s.label}</dt>
                   <dd className="mt-2 font-mono text-4xl text-acc">
-                    <span className="stat-n" data-v={s.value} data-plain={s.plain ? '1' : '0'}>
+                    {s.prefix}
+                    <span className="stat-n" data-v={s.value}>
                       {s.value}
                     </span>
+                    {s.suffix}
                   </dd>
                 </div>
               ))}

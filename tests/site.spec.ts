@@ -48,7 +48,7 @@ test('project viewer steps through projects', async ({ page }) => {
   const viewer = page.locator('.viewer');
   await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Self-Driving');
   await viewer.getByRole('button', { name: 'Next project' }).click();
-  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Phoenix');
+  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Physical Therapy');
   await page.locator('#work').getByRole('button', { name: 'Games', exact: true }).click();
   await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Asteroid Mayhem');
 });

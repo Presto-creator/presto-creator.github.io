@@ -7,25 +7,28 @@ import Heading from './Heading';
 
 const groups: [string, string][] = [
   ['languages', 'Languages'],
-  ['tools', 'Tools'],
+  ['devops', 'DevOps & release'],
+  ['data', 'Data & AI'],
   ['engineering', 'Engineering'],
-  ['people', 'Leadership']
+  ['people', 'Practices']
 ];
 
 // Which project tags count as using a skill.
 const tagsFor: Record<string, string[]> = {
+  Python: ['Python'],
   'C++': ['C++'],
   Java: ['Java', 'JavaFX'],
   JavaScript: ['JavaScript'],
   'HTML & CSS': ['HTML', 'CSS'],
   Lua: ['Lua'],
+  PyTorch: ['PyTorch'],
+  'Deep learning': ['Deep learning'],
   JavaFX: ['JavaFX'],
   Arduino: ['Arduino'],
   Unity: ['Unity'],
   'Roblox Studio': ['Roblox'],
   'Data structures': ['Data structures'],
-  'Machine learning': ['Deep learning'],
-  'Embedded systems': ['Arduino', 'Robotics'],
+  'Embedded systems': ['Arduino', 'Robotics', 'Registers'],
   'Circuit design': ['Arduino', 'Hardware'],
   Research: ['Research'],
   Teamwork: ['Teamwork', 'Team lead']
@@ -59,8 +62,11 @@ export default function Skills() {
   return (
     <section id="skills" ref={root} className="py-24 md:py-32">
       <div className="wrap">
-        <Heading label="Skills" intro="Pick a skill to see which projects on this site used it.">
-          From <em>logic gates</em> to deep learning.
+        <Heading
+          label="Skills"
+          intro="What I use at work and in my projects. Highlighted skills link to projects on this site; pick one to see them."
+        >
+          From <em>pipelines</em> to deep learning.
         </Heading>
         <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
           <div className="skill-groups panel space-y-6 p-5 md:p-8">
@@ -116,7 +122,7 @@ export default function Skills() {
                 ) : (
                   <p className="mt-3 leading-relaxed text-mute">
                     Highlighted skills link to projects. Pick one, like <b className="text-ink">C++</b> or{' '}
-                    <b className="text-ink">Machine learning</b>.
+                    <b className="text-ink">Deep learning</b>.
                   </p>
                 )}
               </motion.div>

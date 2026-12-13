@@ -50,7 +50,7 @@ export default function Experience() {
       <div className="wrap">
         <Heading
           label="Experience"
-          intro="From fixing classroom laptops to shipping medical device software, every step built on the last."
+          intro="Four years at Medtronic across data, release and software engineering, plus published research along the way."
         >
           Where I’ve <em>worked</em> and studied.
         </Heading>
@@ -71,6 +71,16 @@ export default function Experience() {
                   <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{s.title}</h3>
                   <p className="mt-0.5 text-sm text-acc">{s.place}</p>
                   <p className="mt-3 leading-relaxed text-ink/85">{s.text}</p>
+                  {s.points && (
+                    <ul className="mt-3 space-y-1.5">
+                      {s.points.map(pt => (
+                        <li key={pt} className="flex gap-2.5 text-sm leading-relaxed text-ink/80">
+                          <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-acc" />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))}

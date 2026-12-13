@@ -12,7 +12,7 @@ gsap.registerPlugin(Flip);
 const filters: Record<string, string[] | null> = {
   All: null,
   Software: ['phoenix', 'car-rental', 'asteroid', 'retail', 'pong'],
-  Hardware: ['self-driving', 'ssd'],
+  Hardware: ['self-driving', 'vibetech', 'ssd'],
   Games: ['asteroid', 'pong'],
   Research: ['self-driving', 'golf']
 };

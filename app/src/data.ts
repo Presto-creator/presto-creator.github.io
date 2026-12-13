@@ -20,6 +20,8 @@ export interface Project {
 export interface Stat {
   value: number;
   label: string;
+  prefix?: string;
+  suffix?: string;
   plain?: boolean;
   fromProjects?: boolean;
 }
@@ -28,13 +30,14 @@ export interface Milestone {
   title: string;
   place: string;
   text: string;
+  points?: string[];
 }
 export const profile = {
   name: 'Preston Leigh',
   handle: 'Presto-Creator',
-  role: 'Software Engineer II',
+  role: 'Software Engineer 2',
   company: 'Medtronic',
-  location: 'Minnesota',
+  location: 'Mounds View, MN',
   email: 'preston.leigh32@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/preston-leigh',
@@ -49,13 +52,13 @@ export const profile = {
       short: 'Georgia Tech',
       degree: 'M.S. Computer Science (OMSCS)',
       focus: 'Artificial Intelligence specialization',
-      when: 'Starting Spring 2027'
+      when: 'Starting January 2027'
     },
     {
       school: 'University of Wisconsin–Stout',
       short: 'UW–Stout',
-      degree: 'B.S. Computer & Electrical Engineering, Honors',
-      focus: 'Hardware, signals, embedded and software',
+      degree: 'B.S. Computer & Electrical Engineering, Honors College',
+      focus: 'Minors in Computer Science and Mathematics · GPA 3.82 · Dean’s List 8x',
       when: 'Graduated May 2024'
     }
   ],
@@ -63,12 +66,12 @@ export const profile = {
 };
 
 export const intro =
-  'I have been tinkering with computers since I was very young. Today I write software for medical technology at Medtronic, and I am heading to Georgia Tech for a master’s in computer science with a focus on AI.';
+  'Software engineer with 4+ years at Medtronic building CI/CD, release automation and data tooling for regulated medical software. IEEE-published deep learning researcher starting a Georgia Tech M.S. in Computer Science (AI) in January 2027.';
 
 export const story = [
   'Ever since I was young, I have been interested in tinkering with code and assembling and disassembling computers.',
   'I learned C++ from books, built games on Roblox with Lua, helped my middle school tech team fix hardware, and saved up to build my first gaming PC at 14.',
-  'That curiosity became an honors degree in Computer and Electrical Engineering at UW–Stout, funded research on self-driving cars, and a career building software at Medtronic.',
+  'That curiosity became an honors degree in Computer and Electrical Engineering at UW–Stout, grant-funded deep learning research published at IEEE UEMCON 2022, and four years building software at Medtronic.',
   'I love to learn and build, as it has been a part of my life since the beginning.'
 ];
 
@@ -86,64 +89,118 @@ export const timeline: Milestone[] = [
     text: 'Helped classmates and teachers with hardware, then co-built a Canvas guide for every student when COVID moved school online.'
   },
   {
-    when: 'UW–Stout',
-    title: 'Computer & Electrical Engineering',
-    place: 'B.S., Honors · May 2024',
-    text: 'Honors CS, data structures, digital logic, circuits, signals and systems, electromagnetics. Research Day presenter in 2021 and 2022, with a student research grant for deep learning on self-driving cars.'
+    when: 'Jun – Aug 2022',
+    title: 'Medtronic',
+    place: 'Data Engineer Intern',
+    text: 'First role at Medtronic, building reporting and data tooling.',
+    points: [
+      'Built a one-click data export tool that cut status-report creation time by 97%.',
+      'Merged 30 files and 200 tables of legacy data into one automated dataflow.',
+      'Used DAX to improve search, filtering and sorting of training records.'
+    ]
   },
   {
-    when: '2022',
+    when: 'Mar – Oct 2022',
+    title: 'IEEE UEMCON 2022 paper',
+    place: 'Student research grant · UW–Stout',
+    text: 'Led a grant-funded project on deep learning for self-driving car perception and control, from concept through publication.',
+    points: [
+      'Evaluated CNN architectures and optimizer pairings for real-time robot navigation (PyTorch, JetBot).',
+      'Wrote and presented the paper at IEEE UEMCON 2022.'
+    ]
+  },
+  {
+    when: 'Sep 2022 – Jun 2023',
     title: 'Medtronic',
-    place: 'Software engineering intern',
-    text: 'Joined Medtronic as an intern and kept building there while finishing school.'
+    place: 'Data Engineer (contingent, remote)',
+    text: 'Kept working part time while finishing school.',
+    points: [
+      'Built Power BI and Excel training that replaced an estimated $100,000 in outside training.',
+      'Maintained reporting pipelines across Snowflake, Project Online and SharePoint.'
+    ]
+  },
+  {
+    when: 'Jun – Aug 2023',
+    title: 'Medtronic',
+    place: 'Software Engineer Intern',
+    text: 'Moved from data to software and release engineering.',
+    points: [
+      'Automated release record generation in Azure DevOps Pipelines, cutting manual documentation time by 80%.',
+      'Built release artifacts in JSON, PowerShell and Markdown for downstream automation.'
+    ]
+  },
+  {
+    when: 'Sep 2023 – May 2024',
+    title: 'Physical therapy machine repair',
+    place: 'Senior team project · UW–Stout',
+    text: 'Split the team into mechanical and software groups, and debugged the machine’s registers in its proprietary programming environment.'
+  },
+  {
+    when: 'May 2024',
+    title: 'UW–Stout',
+    place: 'B.S. Computer & Electrical Engineering, Honors College',
+    text: 'Minors in Computer Science and Mathematics. GPA 3.82, Dean’s List eight times, and a Research Day presenter in 2021 and 2022.'
   },
   {
     when: 'June 2024 – now',
     title: 'Medtronic',
-    place: 'Software Engineer II',
-    text: 'Full-time software engineer on medical technology. Mentored four interns, placed 3rd in the Spring 2025 company hackathon and became lead organizer of the company hackathons since Fall 2025.'
+    place: 'Software Engineer 2',
+    text: 'CI/CD, release automation and build infrastructure for regulated medical software.',
+    points: [
+      'Built an automated build-audit generator that cut audit turnaround from about 5 days to under 1 day per build.',
+      'Solely led the migration of six SmartSync projects to Windchill, unblocking several critical releases.',
+      'Own Azure DevOps CI/CD pipelines for several product teams.',
+      'Co-led adding SonarQube scanning and JFrog Artifactory to 80%+ of build pipelines.',
+      'Scrum Master for a 10-engineer team; co-organize a twice-yearly, 100-person engineering hackathon.'
+    ]
   },
   {
-    when: 'Spring 2027',
+    when: 'January 2027',
     title: 'Georgia Tech OMSCS',
-    place: 'M.S. Computer Science · AI',
-    text: 'Starting a master’s in computer science with an Artificial Intelligence specialization, while working full time.'
+    place: 'M.S. Computer Science · Artificial Intelligence',
+    text: 'Starting an online master’s in computer science with an AI specialization, while working full time.'
   }
 ];
 
 export const stats: Stat[] = [
-  { value: 2022, label: 'Building at Medtronic since', plain: true },
-  { value: 4, label: 'Interns mentored' },
-  { value: 3, label: 'Company hackathons led' },
-  { value: 0, label: 'Projects on this site', fromProjects: true }
+  { value: 97, suffix: '%', label: 'Less time to build status reports' },
+  { value: 80, suffix: '%+', label: 'Build pipelines with security scanning' },
+  { value: 6, label: 'Projects migrated to Windchill, solo' },
+  { value: 100, label: 'Engineers at each hackathon I co-organize' }
 ];
 
 export const skills: Record<string, string[]> = {
-  languages: ['C++', 'Java', 'Python', 'JavaScript', 'HTML & CSS', 'SQL', 'PHP', 'Lua', 'C#', 'MATLAB'],
-  tools: [
+  languages: [
+    'Python',
+    'PowerShell',
+    'C++',
+    'C',
+    'Java',
+    'SQL',
+    'DAX',
+    'YAML',
+    'JavaScript',
+    'HTML & CSS',
+    'PHP',
+    'Lua'
+  ],
+  devops: [
+    'Azure DevOps',
+    'CI/CD pipelines',
+    'GitHub Actions',
+    'Docker',
+    'SonarQube',
+    'JFrog Artifactory',
+    'Windchill',
     'Git & GitHub',
-    'Visual Studio',
-    'Jupyter',
-    'PyTorch',
-    'Simulink',
-    'JavaFX',
-    'Arduino',
-    'Unity',
-    'Roblox Studio'
+    'Automated testing'
   ],
-  engineering: [
-    'Data structures',
-    'Machine learning',
-    'Digital logic',
-    'Circuit design',
-    'Signals & systems',
-    'Embedded systems',
-    'Research'
-  ],
-  people: ['Mentoring', 'Event leadership', 'Teamwork', 'Communication', 'Continuous improvement']
+  data: ['PyTorch', 'Deep learning', 'Jupyter', 'Snowflake', 'Power BI', 'ETL pipelines', 'MATLAB & Simulink'],
+  engineering: ['Data structures', 'Embedded systems', 'Circuit design', 'Arduino', 'JavaFX', 'Unity', 'Roblox Studio'],
+  people: ['Scrum Master', 'Agile', 'Hackathon organizing', 'Green Belt', 'Research', 'Teamwork']
 };
 
-export const allSkills = [...skills.languages, ...skills.tools, ...skills.engineering];
+export const allSkills = [...skills.languages, ...skills.devops, ...skills.data, ...skills.engineering];
 
 export const categories: Record<CategoryKey, { label: string; short: string; blurb: string }> = {
   modern: {
@@ -169,16 +226,28 @@ export const projects: Project[] = [
   {
     id: 'self-driving',
     title: 'Deep Learning for Implementing Self-Driving Cars',
-    note: 'UW-Stout Research Day 2022',
+    note: 'Published at IEEE UEMCON 2022 · UW-Stout Research Day 2022',
     category: 'modern',
     featured: true,
-    tags: ['Deep learning', 'Robotics', 'Research'],
+    tags: ['Python', 'PyTorch', 'Deep learning', 'Robotics', 'Research'],
     image: 'https://miro.medium.com/max/958/1*vai9P6E5UHrhPmxzFkwWbQ.jpeg',
-    text: "A Student Research Grant funded project. This project aims to prove the feasability of self-driving cars in the future by prototyping a self-driving robot, and analyzing and possibly improving upon existing algorithms and how major companies are implementing self-driving cars. Currently working on, but recorded a demo and created a poster for UW-Stout's 2022 Research Day.",
+    text: "A Student Research Grant funded project. This project aims to prove the feasability of self-driving cars in the future by prototyping a self-driving robot, and analyzing and possibly improving upon existing algorithms and how major companies are implementing self-driving cars. I recorded a demo and created a poster for UW-Stout's 2022 Research Day, and published and presented the paper at IEEE UEMCON 2022.",
     links: [
+      { label: 'IEEE paper', url: 'https://ieeexplore.ieee.org/document/9965727' },
       { label: 'Research Day Recording', url: 'https://www.youtube.com/watch?v=4K3ynugOjvE' },
       { label: 'The Poster', url: 'https://drive.google.com/drive/u/1/folders/1qmkBlXNFgo1yAEUsOiRiete5nNp4HNuM' }
     ]
+  },
+  {
+    id: 'vibetech',
+    title: 'Physical Therapy Machine Repair and Improvement',
+    note: 'Senior team project · Sep 2023 – May 2024',
+    category: 'modern',
+    featured: true,
+    tags: ['Registers', 'Hardware', 'Team lead'],
+    image: 'images/vibetech.svg',
+    text: 'Repaired and improved a VibeTech physical therapy machine. I split the team into mechanical and software sub-teams so both could move in parallel, and debugged the machine’s registers in its proprietary programming environment to fix system-level issues.',
+    links: [{ label: 'About the VibeTech 2', url: 'https://www.vibetechglobal.com/the-vibetech-2' }]
   },
   {
     id: 'phoenix',
@@ -428,9 +497,17 @@ export const projects: Project[] = [
 
 export const nonCodingArchive = 'https://github.com/Presto-creator/Non-Coding-Projects';
 
-export const featured = ['self-driving', 'phoenix', 'car-rental', 'asteroid', 'ssd', 'retail', 'golf', 'pong'].map(
-  id => projects.find(p => p.id === id) as Project
-);
+export const featured = [
+  'self-driving',
+  'vibetech',
+  'phoenix',
+  'car-rental',
+  'asteroid',
+  'ssd',
+  'retail',
+  'golf',
+  'pong'
+].map(id => projects.find(p => p.id === id) as Project);
 export const byCategory = (key: CategoryKey) => projects.filter(p => p.category === key);
 
 stats.forEach(s => {
