@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'motion/react';
 import { gsap, reducedMotion } from '../lib/smooth';
-import { projects, skills } from '../data';
+import { projects, showcase, skills } from '../data';
 import Heading from './Heading';
 
 const groups: [string, string][] = [
@@ -16,6 +16,13 @@ const groups: [string, string][] = [
 // Which project tags count as using a skill.
 const tagsFor: Record<string, string[]> = {
   Python: ['Python'],
+  PowerShell: ['PowerShell'],
+  'Azure DevOps': ['Azure DevOps'],
+  'CI/CD pipelines': ['CI/CD', 'YAML pipelines'],
+  SonarQube: ['SonarQube'],
+  'JFrog Artifactory': ['JFrog Artifactory'],
+  TestFlight: ['TestFlight'],
+  'Method validation': ['Method validation'],
   'C++': ['C++'],
   Java: ['Java', 'JavaFX'],
   JavaScript: ['JavaScript'],
@@ -41,7 +48,12 @@ export default function Skills() {
   const used = useMemo(() => {
     if (!pick) return [];
     const tags = tagsFor[pick] ?? [];
-    return projects.filter(p => p.tags.some(t => tags.includes(t)));
+    const seen = new Set<string>();
+    return [...showcase, ...projects].filter(p => {
+      if (seen.has(p.id) || !p.tags.some(t => tags.includes(t))) return false;
+      seen.add(p.id);
+      return true;
+    });
   }, [pick]);
 
   useGSAP(

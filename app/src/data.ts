@@ -69,7 +69,7 @@ export const profile = {
 };
 
 export const intro =
-  'Software engineer with 4+ years at Medtronic building CI/CD, release automation and data tooling for regulated medical software. IEEE-published deep learning researcher starting a Georgia Tech M.S. in Computer Science (AI) in January 2027.';
+  'Software engineer at Medtronic building release-automation and CI/CD tooling for regulated medical software. IEEE-published deep learning researcher starting a Georgia Tech M.S. in Computer Science (AI) in January 2027.';
 
 export const story = [
   'Ever since I was young, I have been interested in tinkering with code and assembling and disassembling computers.',
@@ -95,14 +95,14 @@ export const timeline: Milestone[] = [
   },
   {
     kind: 'work',
-    when: 'Jun – Aug 2022',
+    when: 'Jun 2022 – Jun 2023',
     title: 'Medtronic',
-    place: 'Data Engineer Intern',
-    text: 'First role at Medtronic, building reporting and data tooling.',
+    place: 'Data Engineer (Intern, then Contingent)',
+    text: 'Reporting and data tooling, first on site and then remote while finishing school.',
     points: [
       'Built a one-click data export tool that cut status-report creation time by 97%.',
-      'Merged 30 files and 200 tables of legacy data into one automated dataflow.',
-      'Used DAX to improve search, filtering and sorting of training records.'
+      'Merged 30 legacy files and 200 tables into one automated dataflow.',
+      'Maintained analytics pipelines across Snowflake, Project Online and SharePoint, and built Power BI and DAX reports.'
     ]
   },
   {
@@ -114,17 +114,6 @@ export const timeline: Milestone[] = [
     points: [
       'Evaluated CNN architectures and optimizer pairings for real-time robot navigation (PyTorch, JetBot).',
       'Wrote and presented the paper at IEEE UEMCON 2022.'
-    ]
-  },
-  {
-    kind: 'work',
-    when: 'Sep 2022 – Jun 2023',
-    title: 'Medtronic',
-    place: 'Data Engineer (contingent, remote)',
-    text: 'Kept working part time while finishing school.',
-    points: [
-      'Built Power BI and Excel training that replaced an estimated $100,000 in outside training.',
-      'Maintained reporting pipelines across Snowflake, Project Online and SharePoint.'
     ]
   },
   {
@@ -154,16 +143,32 @@ export const timeline: Milestone[] = [
   },
   {
     kind: 'work',
-    when: 'June 2024 – now',
+    when: 'Jun 2024 – Jun 2025',
+    title: 'Medtronic',
+    place: 'Software Engineer 1',
+    text: 'Lead developer on a release-automation initiative for regulated medical software.',
+    points: [
+      'Lead developer of an automation initiative that produced significant cost savings across the organization.',
+      'Maintained and optimized the back-end Azure DevOps pipeline tools.',
+      'Built TestFlight migration automation and a redeployment tool; one of three TestFlight platform administrators.'
+    ]
+  },
+  {
+    kind: 'work',
+    when: 'Jun 2025 – now',
     title: 'Medtronic',
     place: 'Software Engineer 2',
-    text: 'CI/CD, release automation and build infrastructure for regulated medical software.',
+    text: 'I design and own release-automation and CI/CD tooling for regulated medical software, and use AI coding agents to turn multi-sprint work into days while keeping it method-validated and audit-ready.',
     points: [
-      'Built an automated build-audit generator that cut audit turnaround from about 5 days to under 1 day per build.',
-      'Solely led the migration of six SmartSync projects to Windchill, unblocking several critical releases.',
-      'Own Azure DevOps CI/CD pipelines for several product teams.',
-      'Co-led adding SonarQube scanning and JFrog Artifactory to 80%+ of build pipelines.',
-      'Scrum Master for a 10-engineer team; co-organize a twice-yearly, 100-person engineering hackathon.'
+      'Designed and own a release-automation ecosystem of PowerShell and Azure DevOps YAML pipelines, used across multiple programs.',
+      'Cut build-audit turnaround from about 5 days to under 1, and release-package creation from 1–2 days to about 2 hours.',
+      'Shipped five versioned production releases of these tools in one quarter.',
+      'Drove a standardized build pipeline OKR: migrated 9 production pipelines in under a month and took one product group from 0% to 80% of repositories on scanned, standardized builds.',
+      'Used GitHub Copilot and AI agents to cut an estimated three-sprint effort to under one, and validation from a sprint to a day.',
+      'Led Windchill migration and release operations, delivering one firmware release three weeks early, and mentored two other teams through their migrations.',
+      'Certified Scrum Master for a 10-engineer team; lead-organize the company engineering hackathon for 100+ engineers.',
+      'Mentored four interns and new engineers, and interviewed nine intern candidates.',
+      'Received the FY26 Q4 Technical Excellence Award.'
     ]
   },
   {
@@ -177,16 +182,18 @@ export const timeline: Milestone[] = [
 
 export const honors = [
   'Published and presented “Deep Learning for Implementing Self-Driving Cars” at IEEE UEMCON 2022.',
-  'Student Research Grant recipient; presented at UW–Stout Research Day in 2021 and 2022.',
+  'FY26 Q4 Technical Excellence Award at Medtronic.',
+  'Agile Scrum Master certification, 2025.',
   'Honors College graduate with a 3.82 GPA, on the Dean’s List eight times.',
-  'Senior project: repaired a physical therapy machine, splitting the team into mechanical and software groups and debugging the machine’s registers.'
+  'Student Research Grant recipient; presented at UW–Stout Research Day in 2021 and 2022.',
+  '5th of 100+ engineers at the Spring 2026 Medtronic engineering hackathon.'
 ];
 
 export const stats: Stat[] = [
-  { value: 97, suffix: '%', label: 'Less time to build status reports' },
-  { value: 80, suffix: '%+', label: 'Build pipelines with security scanning' },
-  { value: 6, label: 'Projects migrated to Windchill, solo' },
-  { value: 100, label: 'Engineers at each hackathon I co-organize' }
+  { value: 5, suffix: '×', label: 'Faster build audits: about 5 days down to under 1' },
+  { value: 9, label: 'Production pipelines moved to a standard build in under a month' },
+  { value: 80, suffix: '%', label: 'Of a product group’s repos on scanned, standardized builds, up from 0%' },
+  { value: 97, suffix: '%', label: 'Less time to build status reports with a one-click export tool' }
 ];
 
 export const skills: Record<string, string[]> = {
@@ -208,16 +215,38 @@ export const skills: Record<string, string[]> = {
     'Azure DevOps',
     'CI/CD pipelines',
     'GitHub Actions',
+    'Jenkins',
     'Docker',
     'SonarQube',
     'JFrog Artifactory',
     'Windchill',
+    'TestFlight',
     'Git & GitHub',
     'Automated testing'
   ],
-  data: ['PyTorch', 'Deep learning', 'Jupyter', 'Snowflake', 'Power BI', 'ETL pipelines', 'MATLAB & Simulink'],
+  data: [
+    'AI agents',
+    'GitHub Copilot',
+    'PyTorch',
+    'Deep learning',
+    'Jupyter',
+    'Snowflake',
+    'Power BI',
+    'ETL pipelines',
+    'MATLAB & Simulink'
+  ],
   engineering: ['Data structures', 'Embedded systems', 'Circuit design', 'Arduino', 'JavaFX', 'Unity', 'Roblox Studio'],
-  people: ['Scrum Master', 'Agile', 'Hackathon organizing', 'Green Belt', 'Research', 'Teamwork']
+  people: [
+    'Certified Scrum Master',
+    'Agile',
+    'Method validation',
+    'Traceability',
+    'Hackathon organizing',
+    'DRM Green Belt',
+    'Mentoring',
+    'Research',
+    'Teamwork'
+  ]
 };
 
 export const allSkills = [...skills.languages, ...skills.devops, ...skills.data, ...skills.engineering];
@@ -515,19 +544,109 @@ export const projects: Project[] = [
   }
 ];
 
+// The projects on the home page: what a recruiter should see first. Work
+// projects are described at the level of the résumé, with no internal detail.
+export interface Showcase {
+  id: string;
+  title: string;
+  where: string;
+  when: string;
+  tags: string[];
+  image: string;
+  fallback?: string;
+  text: string;
+  points: string[];
+  links: ProjectLink[];
+}
+
+export const showcase: Showcase[] = [
+  {
+    id: 'release-automation',
+    title: 'Release automation for regulated medical software',
+    where: 'Medtronic',
+    when: '2023 – now',
+    tags: ['PowerShell', 'Azure DevOps', 'YAML pipelines', 'Method validation'],
+    image: 'images/work-release.svg',
+    text: 'A set of pipelines I designed and own that generate build audits, release records, release packages, content maps and release notes for regulated releases.',
+    points: [
+      'Build audits went from about 5 days to under 1; release packages from 1–2 days to about 2 hours.',
+      'Five versioned production releases in one quarter, used across multiple programs.'
+    ],
+    links: []
+  },
+  {
+    id: 'pipelines',
+    title: 'Standardized, security-scanned build pipelines',
+    where: 'Medtronic',
+    when: '2025 – 2026',
+    tags: ['Azure DevOps', 'SonarQube', 'JFrog Artifactory', 'CI/CD'],
+    image: 'images/work-pipelines.svg',
+    text: 'I drove a company OKR to move product teams onto one standard build pipeline with vulnerability scanning and artifact management.',
+    points: [
+      'Migrated 9 production pipelines in under a month.',
+      'Took one product group from 0% to 80% of repositories on standardized builds.'
+    ],
+    links: []
+  },
+  {
+    id: 'self-driving',
+    title: 'Deep Learning for Implementing Self-Driving Cars',
+    where: 'IEEE UEMCON 2022 · UW–Stout',
+    when: 'Mar – Oct 2022',
+    tags: ['Python', 'PyTorch', 'Deep learning', 'Research'],
+    image: 'https://miro.medium.com/max/958/1*vai9P6E5UHrhPmxzFkwWbQ.jpeg',
+    fallback: 'images/self-driving.svg',
+    text: 'A grant-funded research project: I prototyped a self-driving robot and compared CNN architectures and optimizers for real-time navigation, then wrote and presented the paper.',
+    points: ['Published and presented at IEEE UEMCON 2022.', 'Demo and poster at UW–Stout Research Day 2022.'],
+    links: [
+      { label: 'IEEE paper', url: 'https://ieeexplore.ieee.org/document/9965727' },
+      { label: 'Research Day recording', url: 'https://www.youtube.com/watch?v=4K3ynugOjvE' },
+      { label: 'Poster', url: 'https://drive.google.com/drive/u/1/folders/1qmkBlXNFgo1yAEUsOiRiete5nNp4HNuM' }
+    ]
+  },
+  {
+    id: 'leetsync',
+    title: 'LeetSync: a practice platform for a domain-specific language',
+    where: 'Medtronic engineering hackathon',
+    when: 'April 2026',
+    tags: ['Hackathon', 'Training', 'Team project'],
+    image: 'images/leetsync.svg',
+    text: 'With a hackathon team, I built a LeetCode-style platform and onboarding wiki for learning an internal domain-specific language through real problems, instant feedback and hints.',
+    points: [
+      'Placed 5th among 100+ engineers.',
+      'Engineering leaders asked for it to go on the backlog as a training tool.'
+    ],
+    links: []
+  },
+  {
+    id: 'testflight',
+    title: 'TestFlight auto-redeployment pipeline',
+    where: 'Medtronic',
+    when: '2024 – now',
+    tags: ['iOS release', 'TestFlight', 'Automation'],
+    image: 'images/work-testflight.svg',
+    text: 'Automation that revives expired iOS test builds, classifies upload failures and redeploys them, so testers are never stuck without a working build.',
+    points: ['Built the migration and redeployment tooling.', 'One of three TestFlight platform administrators.'],
+    links: []
+  },
+  {
+    id: 'vibetech',
+    title: 'Physical Therapy Machine Repair and Improvement',
+    where: 'UW–Stout senior project',
+    when: 'Sep 2023 – May 2024',
+    tags: ['Registers', 'Hardware', 'Team lead'],
+    image: 'images/vibetech.svg',
+    text: 'Repaired and improved a VibeTech physical therapy machine. I split the team into mechanical and software groups so both could move in parallel, and debugged the machine’s registers in its proprietary programming environment.',
+    points: [],
+    links: [{ label: 'About the VibeTech 2', url: 'https://www.vibetechglobal.com/the-vibetech-2' }]
+  }
+];
+
 export const nonCodingArchive = 'https://github.com/Presto-creator/Non-Coding-Projects';
 
-export const featured = [
-  'self-driving',
-  'vibetech',
-  'phoenix',
-  'car-rental',
-  'asteroid',
-  'ssd',
-  'retail',
-  'golf',
-  'pong'
-].map(id => projects.find(p => p.id === id) as Project);
+export const featured = ['phoenix', 'car-rental', 'asteroid', 'ssd', 'retail', 'golf', 'pong'].map(
+  id => projects.find(p => p.id === id) as Project
+);
 export const byCategory = (key: CategoryKey) => projects.filter(p => p.category === key);
 
 stats.forEach(s => {

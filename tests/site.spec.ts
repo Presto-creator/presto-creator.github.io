@@ -8,11 +8,12 @@ test('home renders every section and all project titles', async ({ page }) => {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/Preston/i);
-  for (const id of ['about', 'journey', 'work', 'skills', 'education', 'archive', 'contact']) {
+  for (const id of ['about', 'journey', 'work', 'skills', 'education', 'contact']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
-  await expect(page.getByText('Asteroid Mayhem').first()).toBeAttached();
-  await expect(page.getByText('Car Rental Store Simulator').first()).toBeAttached();
+  await expect(page.locator('#work')).toContainText('Release automation');
+  await expect(page.locator('#work')).toContainText('IEEE UEMCON 2022');
+  await expect(page.locator('#work')).not.toContainText('Car Rental Store Simulator');
   expect(errors).toEqual([]);
 });
 
@@ -30,8 +31,23 @@ test('no sideways scroll', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
+test('older projects live on their own page', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('./');
+  await page
+    .locator('#work')
+    .getByRole('link', { name: /Older projects/ })
+    .click();
+  await expect(page).toHaveURL(/projects\.html/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Older projects');
+  await expect(page.getByText('Car Rental Store Simulator').first()).toBeAttached();
+  await expect(page.getByText('Asteroid Mayhem').first()).toBeAttached();
+  expect(errors).toEqual([]);
+});
+
 test('archive tabs switch categories', async ({ page }) => {
-  await page.goto('./#first');
+  await page.goto('./projects.html#first');
   await expect(page.getByText('Vent Escape').first()).toBeVisible({ timeout: 10_000 });
   await page
     .locator('#archive')
@@ -42,7 +58,9 @@ test('archive tabs switch categories', async ({ page }) => {
 
 test('old page links redirect', async ({ page }) => {
   await page.goto('./ages1216.html');
-  await expect(page).toHaveURL(/#first$/);
+  await expect(page).toHaveURL(/projects\.html#first$/);
+  await page.goto('./#other');
+  await expect(page).toHaveURL(/projects\.html#other$/);
 });
 
 test('contact QR code renders', async ({ page }) => {
@@ -50,13 +68,13 @@ test('contact QR code renders', async ({ page }) => {
   await expect(page.locator('[data-qr] svg, [data-qr] canvas').first()).toBeAttached({ timeout: 10_000 });
 });
 
-test('project viewer steps through projects', async ({ page }) => {
-  await page.goto('./#work');
+test('older project viewer steps through projects', async ({ page }) => {
+  await page.goto('./projects.html#highlights');
   const viewer = page.locator('.viewer');
-  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Self-Driving');
+  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Phoenix');
   await viewer.getByRole('button', { name: 'Next project' }).click();
-  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Physical Therapy');
-  await page.locator('#work').getByRole('button', { name: 'Games', exact: true }).click();
+  await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Car Rental');
+  await page.locator('#highlights').getByRole('button', { name: 'Games', exact: true }).click();
   await expect(viewer.getByRole('heading', { level: 3 })).toContainText('Asteroid Mayhem');
 });
 
@@ -64,4 +82,6 @@ test('skills list the projects that used them', async ({ page }) => {
   await page.goto('./#skills');
   await page.locator('#skills').getByRole('button', { name: 'Lua', exact: true }).click();
   await expect(page.locator('#skills aside')).toContainText('Vent Escape');
+  await page.locator('#skills').getByRole('button', { name: 'Azure DevOps', exact: true }).click();
+  await expect(page.locator('#skills aside')).toContainText('Release automation');
 });

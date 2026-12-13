@@ -3,16 +3,18 @@ import { AnimatePresence, motion } from 'motion/react';
 import { gsap, onAnchorClick, ScrollTrigger } from '../lib/smooth';
 import { profile } from '../data';
 
-const links = [
-  ['journey', 'Experience'],
-  ['work', 'Projects'],
-  ['skills', 'Skills'],
-  ['education', 'Education'],
-  ['about', 'About me'],
-  ['contact', 'Contact']
-] as const;
+export type NavLink = readonly [href: string, label: string];
 
-export default function Nav() {
+const homeLinks: NavLink[] = [
+  ['#journey', 'Experience'],
+  ['#work', 'Projects'],
+  ['#skills', 'Skills'],
+  ['#education', 'Education'],
+  ['#about', 'About me'],
+  ['#contact', 'Contact']
+];
+
+export default function Nav({ links = homeLinks, home = '#top' }: { links?: NavLink[]; home?: string }) {
   const bar = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -23,19 +25,21 @@ export default function Nav() {
       end: 'max',
       onUpdate: s => gsap.set(bar.current, { scaleX: s.progress })
     });
-    const triggers = links.map(([id]) =>
-      ScrollTrigger.create({
-        trigger: `#${id}`,
-        start: 'top 45%',
-        end: 'bottom 45%',
-        onToggle: s => s.isActive && setActive(id)
-      })
-    );
+    const triggers = links
+      .filter(([href]) => href.startsWith('#') && document.querySelector(href))
+      .map(([href]) =>
+        ScrollTrigger.create({
+          trigger: href,
+          start: 'top 45%',
+          end: 'bottom 45%',
+          onToggle: s => s.isActive && setActive(href)
+        })
+      );
     return () => {
       st.kill();
       triggers.forEach(t => t.kill());
     };
-  }, []);
+  }, [links]);
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
@@ -46,21 +50,21 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div ref={bar} className="h-[2px] origin-left scale-x-0 bg-acc" />
       <nav className="wrap mt-3 flex items-center justify-between gap-3 rounded-full border border-ink/10 bg-bg/85 py-2 pr-2 pl-4 backdrop-blur-xl">
-        <a href="#top" onClick={go} className="flex min-h-11 items-center gap-2.5 text-sm font-medium">
+        <a href={home} onClick={go} className="flex min-h-11 items-center gap-2.5 text-sm font-medium">
           <span className="serif grid size-8 place-items-center rounded-lg bg-ink text-[13px] font-bold text-white">
             PL
           </span>
           <span className="font-semibold">Preston Leigh</span>
         </a>
         <ul className="hidden items-center gap-0.5 lg:flex">
-          {links.map(([id, label]) => (
-            <li key={id}>
+          {links.map(([href, label]) => (
+            <li key={href}>
               <a
-                href={`#${id}`}
+                href={href}
                 onClick={go}
-                className={`relative inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors ${active === id ? 'text-acc' : 'text-mute hover:text-ink'}`}
+                className={`relative inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors ${active === href ? 'text-acc' : 'text-mute hover:text-ink'}`}
               >
-                {active === id && (
+                {active === href && (
                   <motion.span
                     layoutId="nav-pill"
                     className="absolute inset-0 rounded-full bg-acc/10"
@@ -108,10 +112,10 @@ export default function Nav() {
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25 }}
           >
-            {links.map(([id, label], i) => (
+            {links.map(([href, label], i) => (
               <motion.a
-                key={id}
-                href={`#${id}`}
+                key={href}
+                href={href}
                 onClick={go}
                 className="flex min-h-12 items-center justify-between rounded-2xl px-4 text-lg hover:bg-panel-2"
                 initial={{ opacity: 0, x: -10 }}

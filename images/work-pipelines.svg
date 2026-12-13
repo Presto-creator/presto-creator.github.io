@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Standardized build pipelines">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1b19"/><stop offset="1" stop-color="#121212"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f6f3ee" fill-opacity=".06"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect x="90" y="300" width="40" height="60" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M102 276l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="152" y="283" width="40" height="77" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M164 259l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="214" y="266" width="40" height="94" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M226 242l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="276" y="249" width="40" height="111" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M288 225l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="338" y="232" width="40" height="128" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M350 208l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="400" y="215" width="40" height="145" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M412 191l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="462" y="198" width="40" height="162" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M474 174l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="524" y="181" width="40" height="179" rx="6" fill="#ff8a4c" fill-opacity="0.9"/>
+  <path d="M536 157l6 6 12-12" stroke="#ff8a4c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="586" y="284" width="40" height="76" rx="6" fill="#8a8580" fill-opacity="0.35"/>
+  <rect x="648" y="267" width="40" height="93" rx="6" fill="#8a8580" fill-opacity="0.35"/>
+  <line x1="70" y1="362" x2="730" y2="362" stroke="#8a8580" stroke-opacity=".5"/>
+  <text x="70" y="420" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#f6f3ee">0% → 80%</text>
+  <text x="270" y="420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#8a8580">of repos on scanned, standardized builds</text>
+  <text x="70" y="110" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#8a8580">SonarQube · JFrog Artifactory</text>
+
+</svg>

@@ -41,6 +41,12 @@ export default defineConfig({
     outDir: '..',
     emptyOutDir: false,
     assetsDir: 'static',
+    rollupOptions: {
+      input: {
+        main: path.join(repoRoot, 'app/index.html'),
+        projects: path.join(repoRoot, 'app/projects.html')
+      }
+    },
     chunkSizeWarningLimit: 1200
   }
 });

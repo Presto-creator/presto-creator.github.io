@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="TestFlight redeployment pipeline">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1b19"/><stop offset="1" stop-color="#121212"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f6f3ee" fill-opacity=".06"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect x="320" y="60" width="180" height="370" rx="32" fill="#121212" stroke="#f6f3ee" stroke-opacity=".5" stroke-width="3"/>
+  <rect x="385" y="78" width="50" height="8" rx="4" fill="#f6f3ee" fill-opacity=".3"/>
+  <circle cx="410" cy="230" r="54" fill="#ff8a4c" fill-opacity=".18" stroke="#ff8a4c" stroke-width="3"/>
+  <path d="M410 258v-56m-20 20 20-20 20 20" stroke="#ff8a4c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="350" y="320" width="120" height="10" rx="5" fill="#f6f3ee" fill-opacity=".35"/>
+  <rect x="350" y="340" width="90" height="10" rx="5" fill="#f6f3ee" fill-opacity=".2"/>
+  <path d="M590 170a90 90 0 1 1-40-40" stroke="#ff8a4c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M548 112l4 20 20-4" stroke="#ff8a4c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="520" y="320" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#8a8580">auto-redeploy</text>
+  <text x="140" y="200" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#8a8580">build expired</text>
+  <path d="M260 210h46m-8-8 8 8-8 8" stroke="#8a8580" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+</svg>

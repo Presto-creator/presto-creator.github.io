@@ -5,7 +5,6 @@ import Work from './components/Work';
 import Experience from './components/Experience';
 import About from './components/About';
 import Skills from './components/Skills';
-import Archive from './components/Archive';
 import Contact from './components/Contact';
 import Education from './components/Education';
 
@@ -22,7 +21,6 @@ export default function App() {
         <Skills />
         <Education />
         <About />
-        <Archive />
         <Contact />
       </main>
     </>
