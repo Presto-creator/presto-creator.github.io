@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #14102a;
+  --color-deep: #0d0a1d;
+  --color-plum: #1f1942;
+  --color-plum-2: #2a2259;
+  --color-ink: #f3f0ff;
+  --color-mute: #a69fca;
+  --color-coral: #ff5d73;
+  --color-coral-deep: #c9304a;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: 'Silkscreen', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: var(--color-night);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(1220px, 100% - 36px);
+    margin-inline: auto;
+  }
+  .pix {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.02em;
+  }
+  .label {
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    color: var(--color-coral);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .h2 {
+    font-size: clamp(2.4rem, 6.4vw, 5.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .h2 mark {
+    background: none;
+    color: var(--color-coral);
+  }
+  /* Chunky game buttons that press down */
+  .gbtn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 50px;
+    padding: 0 1.4rem;
+    border-radius: 14px;
+    font-family: var(--font-pixel);
+    font-size: 0.95rem;
+    color: var(--color-night);
+    background: var(--color-coral);
+    box-shadow:
+      0 5px 0 var(--color-coral-deep),
+      0 10px 24px -8px rgb(255 93 115 / 0.6);
+    transition:
+      translate 0.12s,
+      box-shadow 0.12s,
+      filter 0.2s;
+  }
+  .gbtn:hover {
+    filter: brightness(1.08);
+  }
+  .gbtn:active {
+    translate: 0 4px;
+    box-shadow: 0 1px 0 var(--color-coral-deep);
+  }
+  .gbtn--ghost {
+    color: var(--color-ink);
+    background: var(--color-plum-2);
+    box-shadow: 0 5px 0 #120e2a;
+  }
+  .gbtn--ghost:active {
+    box-shadow: 0 1px 0 #120e2a;
+  }
+  .plink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0 0.85rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    background: var(--color-plum-2);
+    box-shadow: 0 3px 0 #120e2a;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .plink:hover {
+    background: var(--color-coral);
+    color: var(--color-night);
+  }
+  .box {
+    background: var(--color-plum);
+    border: 2px solid #3a3175;
+    border-radius: 20px;
+    box-shadow: 0 8px 0 #0d0a1d;
+  }
+  .split-mask {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 20%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 80%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 65%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 10% 90%, #fff5 50%, transparent 51%);
+  background-size: 340px 340px;
+}
+
+/* Spinning coin made with CSS 3D */
+.coin {
+  width: 34px;
+  height: 34px;
+  transform-style: preserve-3d;
+  animation: spin 2.4s linear infinite;
+}
+.coin i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd0d7, var(--color-coral) 55%, var(--color-coral-deep));
+  border: 3px solid #ffe3e7;
+  backface-visibility: visible;
+}
+.coin i:nth-child(2) {
+  transform: translateZ(-3px);
+  filter: brightness(0.7);
+}
+.coin b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: #fff;
+  transform: translateZ(1px);
+}
+@keyframes spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 -6px;
+  }
+}
+.bob {
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The 3D scene mounts after load and fades in. */
+.scene-fade {
+  animation: scene-fade-in 1.2s ease-out both;
+}
+@keyframes scene-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-fade {
+    animation: none;
+  }
+}

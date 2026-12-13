@@ -1,0 +1,46 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = path.dirname(fileURLToPath(import.meta.url));
+
+// The React + TypeScript source lives in app/. `npm run build` writes the
+// finished site (index.html + static/) to the repository root, which GitHub
+// Pages serves. In dev, images/ and PhoenixAZBrochure/ come from the root.
+const serveRootFolders = () => ({
+  name: 'serve-root-folders',
+  configureServer(server: import('vite').ViteDevServer) {
+    server.middlewares.use((req, res, next) => {
+      const url = decodeURIComponent((req.url || '').split('?')[0]);
+      if (!/^\/(images|PhoenixAZBrochure)\//.test(url)) return next();
+      const file = path.join(repoRoot, url);
+      if (!file.startsWith(repoRoot) || !fs.existsSync(file)) return next();
+      const types: Record<string, string> = {
+        '.jpg': 'image/jpeg',
+        '.png': 'image/png',
+        '.PNG': 'image/png',
+        '.html': 'text/html',
+        '.css': 'text/css',
+        '.js': 'text/javascript'
+      };
+      res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+      fs.createReadStream(file).pipe(res);
+    });
+  }
+});
+
+export default defineConfig({
+  root: 'app',
+  base: './',
+  publicDir: false,
+  plugins: [react(), tailwindcss(), serveRootFolders()],
+  build: {
+    outDir: '..',
+    emptyOutDir: false,
+    assetsDir: 'static',
+    chunkSizeWarningLimit: 1200
+  }
+});
