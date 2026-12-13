@@ -4,10 +4,11 @@ import { gsap, onAnchorClick, ScrollTrigger } from '../lib/smooth';
 import { profile } from '../data';
 
 const links = [
-  ['work', 'Projects'],
   ['journey', 'Experience'],
-  ['about', 'About'],
+  ['work', 'Projects'],
   ['skills', 'Skills'],
+  ['education', 'Education'],
+  ['about', 'About me'],
   ['contact', 'Contact']
 ] as const;
 
@@ -44,21 +45,20 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div ref={bar} className="h-[2px] origin-left scale-x-0 bg-acc" />
-      <nav className="wrap mt-3 flex items-center justify-between gap-3 rounded-full border border-white/10 bg-bg/70 py-2 pr-2 pl-4 backdrop-blur-xl">
+      <nav className="wrap mt-3 flex items-center justify-between gap-3 rounded-full border border-ink/10 bg-bg/85 py-2 pr-2 pl-4 backdrop-blur-xl">
         <a href="#top" onClick={go} className="flex min-h-11 items-center gap-2.5 text-sm font-medium">
-          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-            <rect x="9" y="9" width="14" height="14" rx="2.5" fill="none" stroke="var(--color-acc)" strokeWidth="2" />
-            <path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="var(--color-acc)" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <span>Preston Leigh</span>
+          <span className="serif grid size-8 place-items-center rounded-lg bg-ink text-[13px] font-bold text-white">
+            PL
+          </span>
+          <span className="font-semibold">Preston Leigh</span>
         </a>
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {links.map(([id, label]) => (
             <li key={id}>
               <a
                 href={`#${id}`}
                 onClick={go}
-                className={`relative inline-flex min-h-11 items-center rounded-full px-3.5 text-sm transition-colors ${active === id ? 'text-acc' : 'text-mute hover:text-ink'}`}
+                className={`relative inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors ${active === id ? 'text-acc' : 'text-mute hover:text-ink'}`}
               >
                 {active === id && (
                   <motion.span
@@ -83,7 +83,7 @@ export default function Nav() {
           </a>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-white/10 md:hidden"
+            className="grid size-11 place-items-center rounded-full border border-ink/10 lg:hidden"
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen(o => !o)}
@@ -102,7 +102,7 @@ export default function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="wrap mt-2 rounded-3xl border border-white/10 bg-panel/95 p-3 backdrop-blur-xl md:hidden"
+            className="wrap mt-2 rounded-3xl border border-ink/10 bg-panel p-3 backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
@@ -113,7 +113,7 @@ export default function Nav() {
                 key={id}
                 href={`#${id}`}
                 onClick={go}
-                className="flex min-h-12 items-center justify-between rounded-2xl px-4 text-lg hover:bg-white/5"
+                className="flex min-h-12 items-center justify-between rounded-2xl px-4 text-lg hover:bg-panel-2"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0, transition: { delay: 0.04 * i } }}
               >

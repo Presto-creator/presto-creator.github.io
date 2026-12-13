@@ -1,91 +1,89 @@
-import { lazy, Suspense, useRef } from 'react';
+import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { SplitText } from 'gsap/SplitText';
 import { gsap, onAnchorClick, reducedMotion } from '../lib/smooth';
-import { useDeferredMount } from '../lib/useDeferred';
 import { profile } from '../data';
 
-gsap.registerPlugin(SplitText);
-const ChipScene = lazy(() => import('./ChipScene'));
-
-// The four facts a recruiter should take away in the first five seconds.
-const highlights = [
-  { k: 'Now', v: 'Software Engineer 2', d: 'Medtronic · 4+ years' },
-  { k: 'Research', v: 'IEEE UEMCON 2022', d: 'Deep learning paper' },
-  { k: 'Degree', v: 'B.S. CompE + EE, Honors', d: 'UW–Stout · GPA 3.82' },
-  { k: 'Next', v: 'M.S. CS, AI focus', d: 'Georgia Tech · Jan 2027' }
+// What a recruiter should learn in the first few seconds: who, what, where,
+// and how to get the résumé or reach out.
+const facts = [
+  { k: 'Current role', v: 'Software Engineer 2', d: 'Medtronic, full time since June 2024' },
+  { k: 'Focus', v: 'CI/CD and release automation', d: 'Azure DevOps, Python, PowerShell' },
+  { k: 'Research', v: 'IEEE UEMCON 2022', d: 'Deep learning for self-driving cars' },
+  { k: 'Education', v: 'B.S. CompE + EE, Honors', d: 'UW–Stout · M.S. AI at Georgia Tech, 2027' }
 ];
 
 export default function Hero() {
-  const show3d = useDeferredMount();
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
       if (reducedMotion()) return;
-      const split = SplitText.create('.hero-name', { type: 'chars', mask: 'chars', charsClass: 'split-mask' });
       gsap
-        .timeline({ defaults: { ease: 'expo.out' } })
-        .from('.hero-kicker', { opacity: 0, y: 12, duration: 0.8 })
-        .from(split.chars, { yPercent: 110, duration: 1.2, stagger: 0.035 }, 0.1)
-        .from('.hero-sub > *', { opacity: 0, y: 18, duration: 0.9, stagger: 0.08 }, 0.55)
-        .from('.hl', { opacity: 0, y: 24, duration: 0.9, stagger: 0.07 }, 0.8);
-      gsap.to('.hero-copy', {
-        yPercent: -12,
-        opacity: 0.25,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
-      });
+        .timeline({ defaults: { ease: 'expo.out', duration: 1 } })
+        .from('.hero-in', { opacity: 0, y: 22, stagger: 0.08 })
+        .from('.hero-photo', { opacity: 0, scale: 0.96, duration: 1.2 }, 0.15)
+        .from('.fact', { opacity: 0, y: 16, stagger: 0.06, duration: 0.8 }, 0.5);
     },
     { scope: root }
   );
 
   return (
-    <section id="top" ref={root} className="relative overflow-hidden pt-32 pb-12 md:pt-40 md:pb-16">
-      <div className="absolute inset-x-0 top-0 h-[78svh] opacity-30 md:left-[40%] md:h-[88svh] md:opacity-100">
-        {show3d && (
-          <Suspense fallback={null}>
-            <div className="scene-fade absolute inset-0">
-              <ChipScene />
-            </div>
-          </Suspense>
-        )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent md:bg-gradient-to-r md:from-bg md:via-transparent" />
-      </div>
-      <div className="hero-copy wrap relative">
-        <p className="hero-kicker kicker">
-          <span className="inline-block size-2 rounded-full bg-acc" />
-          Software engineer · {profile.location}
-        </p>
-        <h1 className="hero-name mt-5 text-[clamp(3.4rem,12vw,9.5rem)] leading-[0.88] font-semibold tracking-[-0.05em]">
-          Preston
-          <br />
-          Leigh<span className="text-acc">.</span>
-        </h1>
-        <div className="hero-sub mt-7 max-w-xl">
-          <p className="text-lg leading-relaxed text-ink/85 md:text-xl">
-            I build CI/CD, release automation and data tooling for regulated medical software at Medtronic. I’m an
-            IEEE-published deep learning researcher, starting a master’s in AI at Georgia Tech in January 2027.
+    <section id="top" ref={root} className="pt-28 pb-14 md:pt-36 md:pb-20">
+      <div className="wrap grid items-center gap-6 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] md:gap-14">
+        <div>
+          <p className="hero-in flex items-center gap-2 text-sm text-mute">
+            <span className="inline-block size-2 rounded-full bg-acc" />
+            Software Engineer 2 at Medtronic · {profile.location}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a className="btn btn--solid" href="#work" onClick={onAnchorClick}>
-              View projects <span aria-hidden="true">↓</span>
+          <h1 className="hero-in mt-4 text-[clamp(2.9rem,8vw,5.6rem)] leading-[1] font-semibold tracking-[-0.03em]">
+            Hi, I’m Preston<span className="text-acc">.</span>
+          </h1>
+          <p className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-ink/80 md:text-xl">
+            I’m a software engineer at Medtronic. I build the CI/CD pipelines, release automation and data tools behind
+            regulated medical software. I’ve published deep learning research at IEEE, and I start a master’s in AI at
+            Georgia Tech in January 2027.
+          </p>
+          <div className="hero-in mt-8 flex flex-wrap gap-3">
+            <a className="btn btn--solid" href={profile.links.resume} target="_blank" rel="noreferrer">
+              View résumé ↗
             </a>
-            <a className="btn" href={profile.links.resume} target="_blank" rel="noreferrer">
-              Résumé ↗
+            <a className="btn" href={`mailto:${profile.email}`}>
+              Email me
             </a>
-            <a className="btn" href="#contact" onClick={onAnchorClick}>
-              Contact
+            <a className="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
+            <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">
+              GitHub ↗
             </a>
           </div>
+          <a
+            href="#journey"
+            onClick={onAnchorClick}
+            className="hero-in mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-mute hover:text-acc"
+          >
+            See my experience <span aria-hidden="true">↓</span>
+          </a>
         </div>
+        <figure className="hero-photo order-first w-full max-w-[150px] md:order-none md:mx-auto md:max-w-[400px]">
+          <div className="overflow-hidden rounded-[22px] border md:rounded-[28px] border-ink/10 bg-panel-2 shadow-[0_20px_50px_-24px_rgb(22_24_28/0.45)]">
+            <img
+              src={profile.portrait}
+              alt={profile.portraitAlt}
+              width={483}
+              height={492}
+              fetchPriority="high"
+              className="aspect-square w-full object-cover"
+            />
+          </div>
+        </figure>
       </div>
-      <dl className="wrap relative mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 grid-cols-2 lg:mt-24 lg:grid-cols-4">
-        {highlights.map(h => (
-          <div key={h.k} className="hl flex flex-col bg-bg/90 p-4 backdrop-blur md:p-5">
-            <dt className="font-mono text-[11px] tracking-wider text-acc uppercase">{h.k}</dt>
-            <dd className="mt-2 text-base leading-snug font-medium md:text-lg">{h.v}</dd>
-            <dd className="mt-0.5 text-sm text-mute">{h.d}</dd>
+      <dl className="wrap mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        {facts.map(f => (
+          <div key={f.k} className="fact panel p-5">
+            <dt className="text-xs font-semibold tracking-wide text-acc uppercase">{f.k}</dt>
+            <dd className="mt-2 text-lg leading-snug font-semibold">{f.v}</dd>
+            <dd className="mt-1 text-sm leading-snug text-mute">{f.d}</dd>
           </div>
         ))}
       </dl>

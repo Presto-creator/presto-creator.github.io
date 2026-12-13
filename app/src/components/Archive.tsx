@@ -24,18 +24,18 @@ function Row({ p, i, open, onToggle }: { p: Project; i: number; open: boolean; o
   }, [open]);
 
   return (
-    <li className="arc-row border-b border-white/10">
+    <li className="arc-row border-b border-ink/10">
       <button
         type="button"
         aria-expanded={open}
         onClick={onToggle}
         className="group grid min-h-16 w-full grid-cols-[2.5rem_1fr_auto] items-center gap-3 py-4 text-left md:grid-cols-[3.5rem_1fr_16rem_auto]"
       >
-        <span className="font-mono text-xs text-mute">{String(i + 1).padStart(2, '0')}</span>
+        <span className="text-xs text-mute">{String(i + 1).padStart(2, '0')}</span>
         <span className="text-lg font-medium transition-colors group-hover:text-acc md:text-xl">{p.title}</span>
-        <span className="hidden font-mono text-xs text-mute md:block">{p.tags.join(' · ')}</span>
+        <span className="hidden text-xs text-mute md:block">{p.tags.join(' · ')}</span>
         <span
-          className={`grid size-9 place-items-center rounded-full border border-white/15 transition-transform duration-500 ${open ? 'rotate-45 border-acc text-acc' : ''}`}
+          className={`grid size-9 place-items-center rounded-full border border-ink/15 transition-transform duration-500 ${open ? 'rotate-45 border-acc text-acc' : ''}`}
         >
           +
         </span>
@@ -45,7 +45,7 @@ function Row({ p, i, open, onToggle }: { p: Project; i: number; open: boolean; o
           <span className="hidden md:block" />
           <img src={p.image} alt="" loading="lazy" className="aspect-[4/3] w-full max-w-xs rounded-xl object-cover" />
           <div>
-            {p.note && <p className="font-mono text-xs text-acc">{p.note}</p>}
+            {p.note && <p className="text-xs text-acc">{p.note}</p>}
             <p className="mt-1 leading-relaxed text-ink/90">{p.text}</p>
             <ProjectLinks links={p.links} className="mt-4" />
           </div>
@@ -74,8 +74,8 @@ export default function Archive() {
         <span key={k} id={k} className="absolute top-0" aria-hidden="true" />
       ))}
       <div className="wrap">
-        <Heading label="All projects" intro="Coursework, early Roblox and Unity games, and projects outside of code.">
-          The full <em>archive.</em>
+        <Heading label="Archive" intro="Coursework, early Roblox and Unity games, and projects outside of code.">
+          Everything else I’ve made
         </Heading>
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Project groups">
           {categoryKeys.map(k => (
@@ -85,7 +85,7 @@ export default function Archive() {
               role="tab"
               aria-selected={tab === k}
               onClick={() => setTab(k)}
-              className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${tab === k ? 'border-acc bg-acc text-bg' : 'border-white/15 text-mute hover:text-ink'}`}
+              className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${tab === k ? 'border-acc bg-acc text-white' : 'border-ink/15 text-mute hover:text-ink'}`}
             >
               {categories[k].label}
             </button>
@@ -98,7 +98,7 @@ export default function Archive() {
           </a>
         )}
         <div role="tabpanel">
-          <ul className="mt-8 border-t border-white/10">
+          <ul className="mt-8 border-t border-ink/10">
             {list.map((p, i) => (
               <Row key={p.id} p={p} i={i} open={open === p.id} onToggle={() => toggle(p.id)} />
             ))}
