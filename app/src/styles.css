@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #05070b;
+  --color-panel: #0a0f16;
+  --color-panel-2: #0f1620;
+  --color-ink: #e8eef2;
+  --color-mute: #8796a3;
+  --color-acc: #4de1ff;
+  --color-acc-deep: #0aa6c9;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-acc);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-acc);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(1240px, 100% - 40px);
+    margin-inline: auto;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .kicker b {
+    color: var(--color-acc);
+    font-weight: 500;
+  }
+  .h2 {
+    font-size: clamp(2.3rem, 6vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .h2 em {
+    font-style: normal;
+    color: var(--color-acc);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-weight: 500;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(255 255 255 / 0.03);
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .btn:hover {
+    border-color: var(--color-acc);
+    color: var(--color-acc);
+  }
+  .btn--solid {
+    background: var(--color-acc);
+    color: var(--color-bg);
+    border-color: var(--color-acc);
+  }
+  .btn--solid:hover {
+    background: #9cefff;
+    color: var(--color-bg);
+  }
+  .plink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .plink:hover {
+    border-color: var(--color-acc);
+    color: var(--color-acc);
+  }
+  .panel {
+    background-color: var(--color-panel);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 22px;
+  }
+  .split-mask {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+}
+
+/* Circuit grid that sits behind the whole page */
+.board {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(77 225 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(77 225 255 / 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+
+/* Spotlight cards: the glow follows the pointer through --mx / --my */
+.spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(77 225 255 / 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--color-mute);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--color-panel-2);
+}
+.chip--link {
+  color: var(--color-ink);
+  border-color: rgb(77 225 255 / 0.35);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.chip--link:hover {
+  border-color: var(--color-acc);
+}
+.chip--link.is-on {
+  color: var(--color-bg);
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+  box-shadow: 0 0 22px rgb(77 225 255 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The 3D scene mounts after load and fades in. */
+.scene-fade {
+  animation: scene-fade-in 1.2s ease-out both;
+}
+@keyframes scene-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-fade {
+    animation: none;
+  }
+}
+
+.xp-dot {
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.xp-item.is-on .xp-dot {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+  box-shadow: 0 0 18px rgb(77 225 255 / 0.6);
+}

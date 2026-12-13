@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Physical therapy machine project">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1622"/>
+      <stop offset="1" stop-color="#05070b"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#4de1ff" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <g fill="none" stroke="#4de1ff" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="250" y="300" width="300" height="46" rx="12" stroke-width="4"/>
+    <path d="M290 346v40M510 346v40M270 386h60M490 386h60" stroke-width="4"/>
+    <rect x="330" y="150" width="140" height="110" rx="10" stroke-width="4"/>
+    <path d="M400 260v40" stroke-width="4"/>
+    <path d="M348 205h22l10-24 16 48 14-34 8 10h14" stroke-width="3.5"/>
+    <path d="M210 312c-14 10-14 24 0 34M180 298c-28 20-28 52 0 72M590 312c14 10 14 24 0 34M620 298c28 20 28 52 0 72" stroke-width="3" stroke-opacity=".6"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#8796a3" font-size="18">
+    <text x="40" y="56">REG 0x1F · REPAIR + DEBUG</text>
+    <text x="40" y="460" fill="#4de1ff">MECHANICAL + SOFTWARE TEAMS</text>
+  </g>
+</svg>
