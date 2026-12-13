@@ -63,7 +63,7 @@ export default function Contact() {
               Let’s talk<span className="text-acc">.</span>
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">
-              I’m open to software, DevOps and AI roles, and always happy to talk about a project. Email is the fastest
+              I’m open to software, embedded and AI roles, and always happy to talk about a project. Email is the fastest
               way to reach me.
             </p>
             <a
