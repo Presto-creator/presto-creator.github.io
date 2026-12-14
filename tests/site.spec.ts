@@ -87,3 +87,18 @@ test('skills list the projects that used them', async ({ page }) => {
   await page.locator('#skills').getByRole('button', { name: 'Azure DevOps', exact: true }).click();
   await expect(page.locator('#skills aside')).toContainText('Release automation');
 });
+
+test('pages carry security policies and break none of their rules', async ({ page }) => {
+  const violations: string[] = [];
+  page.on('console', m => {
+    if (/Content Security Policy|Refused to/i.test(m.text())) violations.push(m.text());
+  });
+  for (const url of ['./', './projects.html#first', './PhoenixAZBrochure/index.html']) {
+    await page.goto(url);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.mouse.wheel(0, 4000);
+    await page.waitForTimeout(400);
+    await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
+  }
+  expect(violations).toEqual([]);
+});

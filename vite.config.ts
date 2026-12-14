@@ -17,7 +17,7 @@ const serveRootFolders = () => ({
       const url = decodeURIComponent((req.url || '').split('?')[0]);
       if (!/^\/(images|PhoenixAZBrochure)\//.test(url)) return next();
       const file = path.join(repoRoot, url);
-      if (!file.startsWith(repoRoot) || !fs.existsSync(file)) return next();
+      if (!file.startsWith(repoRoot + path.sep) || !fs.statSync(file, { throwIfNoEntry: false })?.isFile()) return next();
       const types: Record<string, string> = {
         '.jpg': 'image/jpeg',
         '.png': 'image/png',
@@ -32,11 +32,37 @@ const serveRootFolders = () => ({
   }
 });
 
+// GitHub Pages can't send security headers, so the built pages carry them as
+// meta tags: scripts only from this site, no plugins or framing tricks, and a
+// referrer policy that doesn't leak full URLs to other sites. Build only, so
+// Vite's dev server (which injects inline scripts) keeps working.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests'
+].join('; ');
+const securityMeta = () => ({
+  name: 'security-meta',
+  apply: 'build' as const,
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: csp }, injectTo: 'head-prepend' as const },
+    { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' }, injectTo: 'head-prepend' as const }
+  ]
+});
+
 export default defineConfig({
   root: 'app',
   base: './',
   publicDir: false,
-  plugins: [react(), tailwindcss(), serveRootFolders()],
+  plugins: [react(), tailwindcss(), serveRootFolders(), securityMeta()],
   build: {
     outDir: '..',
     emptyOutDir: false,

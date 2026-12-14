@@ -1,0 +1,10 @@
+# Weekly checks for outdated or vulnerable packages.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      all:
+        patterns: ['*']
