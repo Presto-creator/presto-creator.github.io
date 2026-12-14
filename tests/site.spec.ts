@@ -11,6 +11,8 @@ test('home renders every section and all project titles', async ({ page }) => {
   for (const id of ['about', 'journey', 'work', 'skills', 'education', 'contact']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
+  await expect(page.locator('#top')).toContainText('Claude Code');
+  await expect(page.locator('#top')).toContainText('Glean');
   await expect(page.locator('#work')).toContainText('Release automation');
   await expect(page.locator('#work')).toContainText('IEEE UEMCON 2022');
   await expect(page.locator('#work')).not.toContainText('Car Rental Store Simulator');

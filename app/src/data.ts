@@ -226,7 +226,12 @@ export const skills: Record<string, string[]> = {
   ],
   data: [
     'AI agents',
+    'Claude Code',
+    'ChatGPT Codex',
+    'Google Antigravity',
     'GitHub Copilot',
+    'Microsoft Copilot',
+    'Glean',
     'PyTorch',
     'Deep learning',
     'Jupyter',
@@ -654,3 +659,13 @@ stats.forEach(s => {
 });
 
 export const categoryKeys = Object.keys(categories) as CategoryKey[];
+
+// AI tools shown near the top of the home page for recruiters.
+export const aiTools = [
+  'Claude Code',
+  'ChatGPT Codex',
+  'Google Antigravity',
+  'GitHub Copilot',
+  'Microsoft Copilot',
+  'Glean'
+];

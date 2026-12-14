@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, onAnchorClick, reducedMotion } from '../lib/smooth';
-import { profile } from '../data';
+import { aiTools, profile } from '../data';
 
 // What a recruiter should learn in the first few seconds: who, what, where,
 // and how to get the résumé or reach out.
@@ -22,7 +22,8 @@ export default function Hero() {
         .timeline({ defaults: { ease: 'expo.out', duration: 1 } })
         .from('.hero-in', { opacity: 0, y: 22, stagger: 0.08 })
         .from('.hero-photo', { opacity: 0, scale: 0.96, duration: 1.2 }, 0.15)
-        .from('.fact', { opacity: 0, y: 16, stagger: 0.06, duration: 0.8 }, 0.5);
+        .from('.fact', { opacity: 0, y: 16, stagger: 0.06, duration: 0.8 }, 0.5)
+        .from('.ai-tools', { opacity: 0, y: 16, duration: 0.8 }, 0.75);
     },
     { scope: root }
   );
@@ -40,8 +41,8 @@ export default function Hero() {
           </h1>
           <p className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-ink/80 md:text-xl">
             I’m a software engineer at Medtronic. I build the CI/CD pipelines, release automation and data tools behind
-            regulated medical software. I’ve published deep learning research at IEEE, and I start a master’s in AI at
-            Georgia Tech in January 2027.
+            regulated medical software, with AI coding agents in my daily workflow. I’ve published deep learning
+            research at IEEE, and I start a master’s in AI at Georgia Tech in January 2027.
           </p>
           <div className="hero-in mt-8 flex flex-wrap gap-3">
             <a className="btn btn--solid" href={profile.links.resume} target="_blank" rel="noreferrer">
@@ -87,6 +88,21 @@ export default function Hero() {
           </div>
         ))}
       </dl>
+      <div className="ai-tools wrap mt-3">
+        <div className="panel flex flex-col gap-3 p-5 md:flex-row md:items-center md:gap-6">
+          <div className="md:w-56 md:shrink-0">
+            <p className="text-xs font-semibold tracking-wide text-acc uppercase">AI tools I use daily</p>
+            <p className="mt-1 text-sm leading-snug text-mute">Agentic coding and AI assistants in my everyday work</p>
+          </div>
+          <ul className="flex flex-wrap gap-2" aria-label="AI tools">
+            {aiTools.map(t => (
+              <li key={t} className="chip">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
